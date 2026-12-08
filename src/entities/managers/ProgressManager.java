@@ -7,9 +7,13 @@ import skilltree.Ability;
 import tools.MapLoader;
 import skilltree.SkillTree;
 
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.io.FileWriter;
+import java.nio.file.Paths;
 
 public class ProgressManager {
     private Player player;
@@ -55,18 +59,37 @@ public class ProgressManager {
         return currentSavingIndex;
     }
 
+    private File getCurrentSaveFile() throws IOException {
+        return  getCurrentSaveFile(0);
+    }
+
+    private File getCurrentSaveFile(int offset) throws IOException {
+        String filePath = "data/progressdata/save_" + (getSavingIndex() + offset) + ".json";
+        // Create the directory if it doesn't exist yet
+        Path path = Paths.get(filePath).toAbsolutePath();
+        Path parentDir = path.getParent();
+        if (parentDir != null && !Files.exists(parentDir)) {
+            Files.createDirectories(parentDir);
+        }
+        // Create an empty file if it doesn't exist yet
+        File file = new File(path.toString());
+        if (!Files.exists(path)) {
+            Files.createFile(path);
+        }
+        return file;
+    }
+
     /**
      * Fortschritt wird aus der neuesten Speicherdatei geladen
      */
     public void loadNewestProgress() {
-        try {
-            if(currentSavingIndex == 1) {
-                return;
-            }
-            // Inhalt der JSON Datei wird gelesen und gespeichert
-            // Von currentSavingIndex muss 1 abgezogen werden, da dieser Index immer auf die nächste zu speichernde Datei zeigt
-            // Somit muss für den Zugriff auf die zuletzt gespeicherte Datei 1 abgezogen werden
-            String jsonContent = Files.readString(Path.of("src", "data", "progressdata", "save_" +  (currentSavingIndex - 1) + ".json"));
+        if(currentSavingIndex == 1)
+            return;
+        // Inhalt der JSON Datei wird gelesen und gespeichert
+        // Von currentSavingIndex muss 1 abgezogen werden, da dieser Index immer auf die nächste zu speichernde Datei zeigt
+        // Somit muss für den Zugriff auf die zuletzt gespeicherte Datei 1 abgezogen werden
+        try (FileReader reader = new FileReader(getCurrentSaveFile(-1))) {
+            String jsonContent  = reader.readAllAsString();
             int mapIndex = parseJsonInt(jsonContent, "mapIndex");
             String weaponClass = parseJsonString(jsonContent, "weapon");
             int skillPoints = parseJsonInt(jsonContent, "skillPoints");
@@ -122,7 +145,7 @@ public class ProgressManager {
         // String wird in eine Datei geschrieben
         try {
             // Datei wird nach dem aktuellen Index benannt
-            FileWriter fileWriter = new FileWriter("src/data/progressdata/save_" + currentSavingIndex + ".json");
+            FileWriter fileWriter = new FileWriter(getCurrentSaveFile());
             // Inhalt wird in die Datei eingespeist
             fileWriter.write(jsonContent);
             fileWriter.close();
