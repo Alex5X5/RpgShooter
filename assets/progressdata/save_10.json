@@ -1,0 +1,6 @@
+{
+"mapIndex":9,
+"weapon":"ShotGun",
+"skillPoints":88,
+"skillTreeData":["Dash", "SpeedBoost", "Lifesteal", "DMGBoost", "DMGBoost2", "Krit", "DMGNegation", "DMGNegation2", "Heal"]
+}

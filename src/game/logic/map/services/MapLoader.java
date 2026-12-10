@@ -1,0 +1,165 @@
+package game.logic.map.services;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+
+import com.google.gson.Gson;
+import game.logic.entities.*;
+import game.logic.entities.enemies.Boss;
+import game.logic.entities.enemies.Enemy;
+import game.logic.entities.enemies.ExplodeEnemy;
+import game.logic.entities.enemies.MeleeEnemy;
+import game.logic.map.*;
+import game.logic.map.data.MapData;
+import global.GlobalVariables;
+
+public class MapLoader {
+
+    private final Gson gson;
+
+    //Anzahl an vorhandenen Datensätzen für die Maps
+    private final int indexLimit = 10;
+
+    /**
+     * Erstellt einen neuen MapLoader mit allen benötigten Referenzen zum Laden und Erzeugen einer Map.
+     * Speichert Tile-Größe, Registries, Manager, Eingaben und GamePanel für die spätere Map-Erstellung.
+     */
+    public MapLoader() {
+        gson = new Gson();
+    }
+
+    /**
+     * Lädt die Mapdaten aus der passenden JSON-Datei.
+     * Speichert die Entity-Map und Tile-Map aus der Datei in den entsprechenden Arrays.
+     */
+    public MapData fetchMapData() {
+
+        if (GlobalVariables.mapIndex > indexLimit) {
+            GlobalVariables.mapIndex = indexLimit;
+        }
+
+        try {
+            //Nächste Datei wird aus der Liste der Dateien entnommen und der Inhalt wird als String gespeichert
+            String jsonContent = Files.readString(Path.of("src", "assets", "mapData", "room_" +  GlobalVariables.mapIndex + ".json"));
+            return gson.fromJson(jsonContent, MapData.class);
+        }  catch (Exception e) {
+            //falls ein Fehler auftritt, wird die Fehlermeldung gedruckt
+            e.printStackTrace();
+            return new MapData(new int[0][0], new int[0][0]);
+        }
+    }
+
+    /**
+     * Baut die aktuelle Map anhand der geladenen Mapdaten auf.
+     * Entfernt alte Entities, behält den Player bei, entfernt Angriffe,
+     * spawnt neue Entities und übergibt die TileMap an den TileManager.
+     */
+    public Map buildMap() {
+        //Mapdaten werden eingeholt
+        MapData data = fetchMapData();
+
+        int rows = data.tileMap.length;
+        int cols = Arrays
+                .stream(data.tileMap)
+                .map(x ->x.length)
+                .min(Integer::compareTo)
+                .orElse(data.tileMap[0].length);
+
+        Map map = new Map(rows, cols);
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if(data.entityMap[row][col] == 1) {
+                    map.player = new Player(col * Tile.WIDTH, row * Tile.HEIGHT);
+                } else {
+                    spawnEntity(map, data.entityMap[row][col], col*Tile.WIDTH, row*Tile.HEIGHT);
+                }
+            }
+        }
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                map.tiles[row][col] = new Tile(col * Tile.WIDTH, row * Tile.HEIGHT, data.tileMap[row][col]);
+            }
+        }
+
+        return map;
+    }
+
+
+    /**
+     * Spawnt anhand einer Entity-ID die passende Entity an den angegebenen Koordinaten.
+     * Je nach ID werden Spieler, Türen, Waypoints oder verschiedene Gegnertypen erzeugt.
+     *
+     * @param entityId ID, welche die Art der Entity festlegt
+     * @param x x-Koordinate, an welcher die Entity gespawnt werden soll
+     * @param y y-Koordinate, an welcher die Entity gespawnt werden soll
+     */
+    public void spawnEntity(Map map, int entityId, int x, int y) {
+        switch(entityId) {
+            case 1:
+                new Player(x, y);
+                break;
+            case 2:
+                map.doors.add(new Door(x, y));
+                break;
+            case 3:
+                map.waypoints.add(new Waypoint(x, y));
+                break;
+            case 10:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 11:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 12:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 13:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 14:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 15:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 16:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 20:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 21:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 22:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 23:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 24:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 25:
+                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                break;
+            case 30:
+                map.enemies.add(new ExplodeEnemy(x, y , 60, 60, 20));
+                break;
+            case 31:
+                map.enemies.add(new ExplodeEnemy(x, y , 30, 30, 30));
+                break;
+            case 32:
+                map.enemies.add(new ExplodeEnemy(x, y , 80, 80, 50));
+                break;
+            case 40:
+                map.enemies.add( new Boss(x, y , 100, 100, 500, 15, 75, 1250, 5000));
+                break;
+            default:
+                break;
+        }
+    }
+}

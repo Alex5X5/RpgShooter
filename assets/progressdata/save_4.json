@@ -1,0 +1,6 @@
+{
+"mapIndex":3,
+"weapon":"Gun",
+"skillPoints":7,
+"skillTreeData":["DMGBoost", "DMGBoost2", "DMGNegation", "Heal"]
+}
