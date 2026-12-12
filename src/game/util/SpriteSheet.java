@@ -1,8 +1,9 @@
-package game.tools;
+package game.util;
+
+import game.util.services.PathService;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.awt.image.RasterFormatException;
 import java.io.IOException;
 import java.io.File;
 
@@ -13,24 +14,16 @@ public class SpriteSheet {
     private int frameWidth = 0;       // Breite eines einzelnen Frames in Pixeln
     private int frameHeight = 0;      // Höhe eines einzelnen Frames in Pixeln
 
-    /**
-     * Erstellt ein neues SpriteSheet aus einem Dateipfad.
-     * Lädt das Bild aus der angegebenen Datei und speichert die Breite und Höhe eines einzelnen Frames.
-     */
     public SpriteSheet(String path) {
         this(path, 1, 1);
     }
 
-    public SpriteSheet(String path, int frameWidth, int frameHeight) {
-        this(LoadImage(path), frameWidth, frameHeight);
-    }
-
     /**
-     * Erstellt ein neues SpriteSheet aus einem bereits geladenen BufferedImage.
-     * Setzt die Frame-Größe auf 1, da bei dieser Variante keine feste Frame-Größe übergeben wird.
+     * Erstellt ein neues SpriteSheet aus einem Dateipfad.
+     * Lädt das Bild aus der angegebenen Datei und speichert die Breite und Höhe eines einzelnen Frames.
      */
-    public SpriteSheet(BufferedImage sheet) {
-        this(sheet, 1, 1);
+    public SpriteSheet(String path, int frameWidth, int frameHeight) {
+        this(LoadImage(PathService.spritePath(path)), frameWidth, frameHeight);
     }
 
     /**
@@ -60,11 +53,10 @@ public class SpriteSheet {
         //return sheet;
     }
 
-
     /**
-     * Gibt einen Bildausschnitt anhand direkter Pixelkoordinaten und Größe zurück.
+     * Gibt einen beliebigen Sprite-Ausschnitt anhand direkter Pixelkoordinaten und Größe zurück.
      */
-    public BufferedImage getFrame(int x, int y, int width, int height) {
+    public BufferedImage getSprite(int x, int y, int width, int height) {
         return sheet.getSubimage(x, y, width, height);
     }
 
@@ -73,19 +65,7 @@ public class SpriteSheet {
      * Die genaue Position wird mithilfe der gespeicherten Frame-Breite und Frame-Höhe berechnet.
      */
     public BufferedImage getFrame(int row, int col) {
-        return sheet.getSubimage(
-                col * frameWidth,
-                row * frameHeight,
-                frameWidth,
-                frameHeight
-        );
-    }
-
-    /**
-     * Gibt einen beliebigen Sprite-Ausschnitt anhand direkter Pixelkoordinaten und Größe zurück.
-     */
-    public BufferedImage getSprite(int x, int y, int width, int height) {
-        return sheet.getSubimage(x, y, width, height);
+        return getSprite(col * frameWidth, row * frameHeight, frameWidth, frameHeight);
     }
 
     /**
@@ -105,7 +85,7 @@ public class SpriteSheet {
         BufferedImage[][] textures = new BufferedImage[rows][columns];
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < columns; col++) {
-                textures[row][col] = getFrame(frameWidth * col, frameHeight * row, frameWidth, frameHeight);
+                textures[row][col] = getSprite(frameWidth * col, frameHeight * row, frameWidth, frameHeight);
             }
         }
         return textures;

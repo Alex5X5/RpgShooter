@@ -1,8 +1,8 @@
 package game.logic.entities;
 
-import game.tools.Direction;
-import game.tools.Hitbox;
-import game.tools.Vector;
+import game.util.Direction;
+import game.util.Hitbox;
+import game.util.Vector;
 
 /**
  * Abstrakte Basisklasse für alle Entities im Spiel.
@@ -111,14 +111,14 @@ public abstract class Entity {
      *
      * @return Höhe in Pixeln
      */
-    public int getHeight() { return height; }
+    public double getHeight() { return height; }
 
     /**
      * Gibt die Breite der Entity zurück.
      *
      * @return Breite in Pixeln
      */
-    public int getWidth() { return width; }
+    public double getWidth() { return width; }
 
     /**
      * Wird jeden Tick aufgerufen.

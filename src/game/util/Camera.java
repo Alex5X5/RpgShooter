@@ -1,4 +1,4 @@
-package game.tools;
+package game.util;
 
 import game.logic.entities.Player;
 

@@ -1,7 +1,6 @@
 package game.gui;
 
 import game.gui.services.RenderService;
-import game.tools.*;
 
 import javax.swing.JPanel;
 import java.awt.*;

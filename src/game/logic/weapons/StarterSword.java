@@ -1,8 +1,8 @@
 package game.logic.weapons;
 
-public class StarterSword extends Weapon {
+public class StarterSword extends MeleeWeapon {
 
     public StarterSword() {
-        super(10, 1, 1000, 30);
+        super("startersword", 10, 1000);
     }
 }

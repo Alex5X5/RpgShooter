@@ -8,23 +8,25 @@ import java.awt.image.BufferedImage;
  */
 public class Animation {
 
-    private BufferedImage[] frames;  // alle Frames der Animation
-    private int currentFrame = 0;    // Index des aktuellen Frames
-    private int frameTimer = 0;      // zählt Ticks seit letztem Frame-Wechsel
-    private int frameSpeed;          // Ticks pro Frame (niedriger = schneller)
-    private boolean finished = false;// ob eine einmalige Animation abgeschlossen ist
-    private boolean loop;            // ob die Animation wiederholt wird
+    private final int frameCount;
+    private final int frameSpeed; // Ticks pro Frame (niedriger = schneller)
+
+    private final boolean loop; // ob die Animation wiederholt wird
+    
+    private int currentFrame = 0; // Index des aktuellen Frames
+    private int frameTimer = 0; // zählt Ticks seit letztem Frame-Wechsel
+
+    private boolean finished = false; // ob eine einmalige Animation abgeschlossen ist
 
     /**
      * Erstellt eine neue Animation.
      *
-     * @param frames     Array der Frames in Reihenfolge
      * @param frameSpeed Ticks pro Frame
      * @param loop       true = wiederholen, false = einmalig abspielen
      */
-    public Animation(BufferedImage[] frames, int frameSpeed, boolean loop) {
-        this.frames = frames;
+    public Animation(int frameSpeed, int frameCount, boolean loop) {
         this.frameSpeed = frameSpeed;
+        this.frameCount = frameCount;
         this.loop = loop;
     }
 
@@ -33,12 +35,12 @@ public class Animation {
      * Bei einmaliger Animation wird nach dem letzten Frame gestoppt.
      */
     public void update() {
-        if (finished) return; // einmalige Animation bereits abgeschlossen
-
+        if (finished)
+            return; // einmalige Animation bereits abgeschlossen
         frameTimer++;
         if (frameTimer >= frameSpeed) {
             frameTimer = 0;
-            if (currentFrame < frames.length - 1) {
+            if (currentFrame < frameCount - 1) {
                 currentFrame++; // nächsten Frame laden
             } else {
                 if (loop) {
@@ -49,16 +51,19 @@ public class Animation {
             }
         }
     }
+
     public void reset() {
         currentFrame = 0;
         finished = false;
     }
 
     /** @return true wenn eine einmalige Animation den letzten Frame erreicht hat */
-    public boolean isFinished() { return finished; }
+    public boolean isFinished() {
+        return finished;
+    }
 
     /** @return der aktuell angezeigte Frame */
-    public BufferedImage getCurrentFrame() {
-        return frames[currentFrame];
+    public int getCurrentFrame() {
+        return currentFrame;
     }
 }

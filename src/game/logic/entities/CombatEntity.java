@@ -1,8 +1,8 @@
 package game.logic.entities;
 
 import game.logic.weapons.Weapon;
-import game.tools.Direction;
-import game.tools.Vector;
+import game.util.Direction;
+import game.util.Vector;
 
 public class CombatEntity extends Entity {
 
@@ -12,6 +12,8 @@ public class CombatEntity extends Entity {
     public double defense;
     public double health;
     public double maxHealth;
+
+    private boolean isAttacking = false;
 
     public CombatEntity(double x, double y, int width, int height, Weapon weapon) {
         super(x, y, width, height);
@@ -49,5 +51,13 @@ public class CombatEntity extends Entity {
         Vector kbVector = new Vector(x, y, x+getOffsetCoords(dir)[0], y+getOffsetCoords(dir)[1]);
         kbVector.setLength(kb);
         move(kbVector);
+    }
+
+    public boolean isAttacking() {
+        return isAttacking;
+    }
+
+    public boolean isMoving() {
+        return !isAttacking;
     }
 }

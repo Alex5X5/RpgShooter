@@ -14,16 +14,13 @@ import java.util.ArrayList;
 public class Player extends CombatEntity {
 
     /** Lauf-Animationen für alle 4 Richtungen (rechts, unten, links, oben). */
-    private Animation[] walkAnimations;
+    public Animation walkAnimation;
 
     /** Angriffs-Animationen für alle 4 Richtungen. */
-    private Animation[] attackAnimation;
+    public Animation attackAnimation;
 
     /** Gibt an ob gerade eine Angriffsanimation abgespielt wird. */
     private boolean isAnimatingAttack = false;
-
-    /** Aktuell abgespielte Animation. */
-    private Animation currentAnimation;
 
     /** Letzte Richtung, um unnötige Animations-Wechsel zu vermeiden. */
     private int lastDirection = -1;
@@ -31,12 +28,6 @@ public class Player extends CombatEntity {
     private boolean moving = false;
     private boolean press = false;
 
-    private StarterSword starterSword;
-    private IronSword ironSword;
-    private Gun gun;
-    private MiniGun miniGun;
-    private ShotGun shotGun;
-    private Rifle rifle;
     private ArrayList <Weapon> weapons = new ArrayList<>();
     private int currentEquipCooldown = 0;
     private int equipCooldown = 30;
@@ -45,7 +36,9 @@ public class Player extends CombatEntity {
      * Erstellt einen neuen Spieler und initialisiert alle Komponenten.
      */
     public Player(int x, int y) {
-        super(x, y, 40, 80, new StarterSword());
+        super(x, y, 40, 80, new IronSword());
+        attackAnimation = new Animation(8, 3, false);
+        walkAnimation = new Animation(15, 3, true);
     }
 
     /**
@@ -62,29 +55,6 @@ public class Player extends CombatEntity {
      * Angriffe und das Benutzen von Fähigkeiten.
      */
     public void update() {
-    }
-
-    public void unlockWeapon(int index){
-        weapons.clear();
-        weapons.add(starterSword);
-        if(index >= 2){
-            weapons.add(gun);
-        }
-        if(index >= 3){
-            weapons.add(ironSword);
-        }
-        if(index >= 4){
-            weapons.add(rifle);
-        }
-        if(index >= 5){
-            weapons.add(miniGun);
-        }
-        if(index >= 6){
-            weapons.add(shotGun);
-        }
-        if (!weapons.contains(weapon)) {
-            weapon = weapons.get(0);
-        }
     }
 
     public void setMoving(boolean move){

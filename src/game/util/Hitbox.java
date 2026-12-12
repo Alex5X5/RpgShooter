@@ -1,12 +1,13 @@
-package game.tools;
+package game.util;
 
 public class Hitbox {
+
     private double x, y, width, height;
 
     /**
      * Erstellt eine neue Hitbox mit Position, Breite und Höhe.
      */
-    public Hitbox(double x, double y, int width, int height){
+    public Hitbox(double x, double y, double width, double height){
         this.x = x;
         this.y = y;
         this.width = width;
@@ -59,7 +60,7 @@ public class Hitbox {
      * Prüft, ob sich diese Hitbox mit einer anderen Hitbox überschneidet.
      * Gibt true zurück, wenn sich die beiden Hitboxen berühren oder überlappen.
      */
-    public boolean intersects(Hitbox otherHitbox){
+    public boolean intersects(Hitbox otherHitbox) {
         if (x > otherHitbox.x + otherHitbox.width)
             return false;
         if ( x + width < otherHitbox.x )

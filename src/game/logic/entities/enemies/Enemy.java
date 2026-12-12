@@ -3,7 +3,6 @@ package game.logic.entities.enemies;
 import game.logic.entities.*;
 import game.logic.weapons.Weapon;
 import game.services.interfaces.*;
-import game.tools.Vector;
 
 /**
  * Standardgegner, der den Spieler verfolgt, angreift und bei niedrigem Leben flieht.

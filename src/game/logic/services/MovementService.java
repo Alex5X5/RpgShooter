@@ -1,12 +1,8 @@
 package game.logic.services;
 
-import game.gui.inputs.KeyboardInputs;
 import game.logic.entities.Entity;
-import game.logic.entities.Player;
 import game.logic.map.Tile;
-import game.tools.Vector;
-
-import java.awt.event.KeyEvent;
+import game.util.Vector;
 
 /**
  * Verwaltet die Bewegung von Entities auf der Map.
@@ -30,8 +26,8 @@ public class MovementService {
     public void move(Entity entity, double dx, double dy) {
 
         int tileSize = Tile.WIDTH;
-        int playerWidth = entity.getWidth();
-        int playerHeight = entity.getHeight();
+        int playerWidth = (int)entity.getWidth();
+        int playerHeight = (int)entity.getHeight();
         double newX = entity.getX() + dx;
         double newY = entity.getY() + dy;
 
@@ -98,7 +94,7 @@ public class MovementService {
         }
 
         entity.setY(newY);
-        entity.getHurtbox().setLocation(newX, newY);
+        entity.getHurtbox().setLocation((int) newX, (int) newY);
     }
 
     /**

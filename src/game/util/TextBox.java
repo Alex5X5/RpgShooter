@@ -1,4 +1,4 @@
-package game.tools;
+package game.util;
 
 public class TextBox {
     private String text;

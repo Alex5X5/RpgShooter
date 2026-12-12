@@ -1,6 +1,7 @@
 package game.logic.map;
 
 import game.logic.entities.*;
+import game.logic.entities.enemies.Enemy;
 
 import java.util.ArrayList;
 
@@ -13,7 +14,7 @@ public class Map {
     public ArrayList<Waypoint> waypoints;
     public ArrayList<Door> doors;
 
-    public ArrayList<CombatEntity> enemies;
+    public ArrayList<Enemy> enemies;
     public Player player;
 
     public Map() {

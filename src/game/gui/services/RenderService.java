@@ -5,6 +5,7 @@ import game.logic.entities.*;
 import game.logic.services.GameService;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class RenderService {
@@ -13,20 +14,26 @@ public class RenderService {
     private final TextureService textureService;
     private final MapRenderService mapRenderService;
     private final SkillTreeRenderService skillTreeRenderService;
+    private final EntityRenderService entityRenderService;
+
+    private int scale = 1;
 
     @Inject
-    public RenderService(GameService gameService, TextureService textureService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService) {
+    public RenderService(GameService gameService, TextureService textureService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService, EntityRenderService entityRenderService) {
         this.gameService = gameService;
         this.textureService = textureService;
         this.mapRenderService = mapRenderService;
         this.skillTreeRenderService = skillTreeRenderService;
+        this.entityRenderService = entityRenderService;
     }
 
     public void render(Graphics g) {
         mapRenderService.renderMap(g, gameService.map);
 
-        renderPlayer(g, gameService.map.player);
-        renderAttacks(g, gameService.attacks);
+        Graphics2D g2d = (Graphics2D)g;
+
+        renderAttacks(g2d, gameService.attacks);
+        entityRenderService.renderEntitties(g2d, gameService.map);
 
         if (gameService.showDeathScreen) {
             renderDeathScreen(g);
@@ -35,11 +42,7 @@ public class RenderService {
         }
     }
 
-    private void renderPlayer(Graphics g, Player player) {
-
-    }
-
-    private void renderAttacks(Graphics g, ArrayList<Attack> attacks) {
+    private void renderAttacks(Graphics2D g, ArrayList<Attack> attacks) {
 
     }
 

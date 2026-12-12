@@ -1,9 +1,8 @@
 package game.logic.weapons;
 
-public class IronSword extends Weapon {
+public class IronSword extends MeleeWeapon {
 
     public IronSword() {
-        super(55, 0, 1100, 20);
+        super("ironsword", 55, 1100);
     }
-
 }

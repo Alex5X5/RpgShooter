@@ -1,9 +1,14 @@
 package game.logic.weapons;
 
+import game.logic.entities.CombatEntity;
+import game.logic.weapons.attacks.Attack;
+import game.util.Direction;
+
 public abstract class Weapon {
 
-    protected final double knockback;
+    private final String id;
 
+    protected final double knockback;
     protected final double damage;
 
     protected final long attackCooldown;
@@ -14,12 +19,17 @@ public abstract class Weapon {
      * Erstellt eine neue Waffe mit Besitzer, AttackRegistry und TileManager.
      * Initialisiert außerdem den Zeitpunkt der letzten Nutzung und die Standard-Angriffsdauer.
      */
-    public Weapon(double damage, double knockback, long attackCooldown, long attackDuration) {
+    public Weapon(String id, double damage, double knockback, long attackCooldown, long attackDuration) {
+        this.id = id;
         this.damage = damage;
         this.knockback = knockback;
         this.attackDuration = attackDuration;
         this.attackCooldown = attackCooldown;
         lastUsed = 0;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public double getKnockback() {
@@ -48,4 +58,6 @@ public abstract class Weapon {
     private boolean onCooldown() {
         return System.currentTimeMillis() - lastUsed < attackCooldown;
     }
+
+    public abstract Attack createAttacK(CombatEntity attacker);
 }

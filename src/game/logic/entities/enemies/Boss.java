@@ -30,7 +30,7 @@ public class Boss extends Enemy {
     private int waiting = 0;
 
     public Boss(int x, int y, int width, int height, int health, int damage, int defense, int viewRange, int hitCooldown) {
-        super(x, y, width, height, health, defense, 1000, 1000, new MeleeWeapon(damage, 10));
+        super(x, y, width, height, health, defense, 1000, 1000, new MeleeWeapon("", damage, 10));
         this.hitCooldown = hitCooldown;
         this.defense = defense;
         defaultSpeed = 3;

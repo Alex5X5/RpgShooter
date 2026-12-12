@@ -1,6 +1,4 @@
-package game.tools;
-
-import game.tools.TextBox;
+package game.util;
 
 import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -176,10 +174,8 @@ public class TextBoxManager {
     // "." - Leerzeichen: Position in der Sonderzeichenreihenfolge (siehe oben) plus 39
     public void loadCharacters() {
         try {
-            // Bild wird gelesen und gespeichert
-            BufferedImage sheet = ImageIO.read(getClass().getResource("/assets/sprites/CharacterSpriteSheet.png"));
             // SpriteSheet wird mit dem Bild erstellt
-            SpriteSheet ss = new SpriteSheet(sheet);
+            SpriteSheet ss = new SpriteSheet("CharacterSpriteSheet.png");
 
             // Alle Zeichen werden im Bild durchgegangen und in das Array characters[] gespeichert
             for (int i = 0; i < 7; i++) {

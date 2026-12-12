@@ -1,12 +1,12 @@
 package game.gui.services;
 
 import com.google.inject.Inject;
-import game.tools.Direction;
+import game.util.Direction;
 import game.logic.map.Tile;
-import game.tools.SpriteSheet;
+import game.util.SpriteSheet;
+import game.util.services.PathService;
 
 import java.awt.image.BufferedImage;
-import java.awt.image.RasterFormatException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,6 +24,8 @@ public class TextureService {
 
     public static final int PLAYER_TEXTURE_WIDTH = 64;
     public static final int PLAYER_TEXTURE_HEIGHT = 64;
+    public static final int PLAYER_IMAGE_WIDTH = 80;
+    public static final int PLAYER_IMAGE_HEIGHT = 80;
 
     public static final int ENEMY_TEXTURE_WIDTH = 161;
     public static final int ENEMY_TEXTURE_HEIGHT = 161;
@@ -53,7 +55,7 @@ public class TextureService {
 
     private void loadTileTextures() {
         final int textureCount = 12;
-        SpriteSheet ss = new SpriteSheet("src/assets/sprites/pipeWallSpriteSheet.png", TILE_TEXTURE_WIDTH, TILE_TEXTURE_HEIGHT);
+        SpriteSheet ss = new SpriteSheet("pipeWallSpriteSheet.png", TILE_TEXTURE_WIDTH, TILE_TEXTURE_HEIGHT);
         BufferedImage[][] subImages = ss.toTextures(1, textureCount);
         Map<Integer, BufferedImage> textures = new HashMap<>();
         for(int i=0; i<textureCount; i++){
@@ -64,7 +66,7 @@ public class TextureService {
 
     private void loadSkillTextures() {
         final int textureCount = 13;
-        SpriteSheet ss = new SpriteSheet("src/assets/sprites/AbilitySpritesheet.png", SKILL_NODE_TEXTURE_WIDTH, SKILL_NODE_TEXTURE_HEIGHT);
+        SpriteSheet ss = new SpriteSheet("AbilitySpritesheet.png", SKILL_NODE_TEXTURE_WIDTH, SKILL_NODE_TEXTURE_HEIGHT);
         BufferedImage[][] subImages = ss.toTextures(1, textureCount);
         String[] skillIds = {"damage1", "damage2", "crit", "crit2", "heal", "defense1", "defense2", "parry", "lifesteal", "earthquake", "speed" ,"dash", "poison" };
         Map<String, BufferedImage> textures = new HashMap<>();
@@ -78,9 +80,9 @@ public class TextureService {
         final int framesPerAnimation = 3;
         playerMoveTextures = new HashMap<>();
         playerAttackTextures = new HashMap<>();
-        SpriteSheet ss = new SpriteSheet("src/assets/sprites/playerCrawler2.png", PLAYER_TEXTURE_WIDTH, PLAYER_TEXTURE_HEIGHT);
+        SpriteSheet ss = new SpriteSheet("playerCrawler2.png", PLAYER_TEXTURE_WIDTH, PLAYER_TEXTURE_HEIGHT);
         Direction[] directions = {Direction.Right, Direction.Left, Direction.Down, Direction.Up};
-        String[] weaponIds = {"starterSword", "ironSword", "gun", "rifle", "machineGun", "shotGun"};
+        String[] weaponIds = {"startersword", "ironsword", "gun", "rifle", "minigun", "shotgun"};
         BufferedImage[][] subImages = ss.toTextures(weaponIds.length * 2, directions.length * framesPerAnimation);
         for (int directionIndex = 0; directionIndex<directions.length; directionIndex ++) {
             Direction direction = directions[directionIndex];
@@ -102,13 +104,13 @@ public class TextureService {
 
     private void loadEnemyTextures() {
         meeleEnemyMoveTextures = new HashMap<>();
-        loadEnemyMoveTextures("src/assets/sprites/meleeenemy.png", meeleEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+        loadEnemyMoveTextures("meleeenemy.png", meeleEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
         meeleEnemyAttackTextures = new BufferedImage[1];
-        loadEnemyAttackTextures("src/assets/sprites/meleeenemy.png", meeleEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
+        loadEnemyAttackTextures("meleeenemy.png", meeleEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
         rangedEnemyMoveTextures = new HashMap<>();
-        loadEnemyMoveTextures("src/assets/sprites/gegnerranged.png", rangedEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+        loadEnemyMoveTextures("gegnerranged.png", rangedEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
         rangedEnemyAttackTextures = new BufferedImage[1];
-        loadEnemyAttackTextures("src/assets/sprites/gegnerranged.png", rangedEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
+        loadEnemyAttackTextures("gegnerranged.png", rangedEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
     }
 
     private void loadEnemyMoveTextures(String path, Map<Direction, BufferedImage[]> textures, int textureWidth, int textureHeight) {

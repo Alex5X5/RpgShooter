@@ -12,13 +12,15 @@ import java.util.ArrayList;
 public class MapRenderService {
 
     private final TextureService textureService;
+    private final EntityRenderService entityRenderService;
 
     public static final int DOOR_WIDTH = 10;
     public static final int DOOR_HEIGHT = Tile.HEIGHT;
 
     @Inject
-    public MapRenderService(TextureService textureService) {
+    public MapRenderService(TextureService textureService, EntityRenderService entityRenderService) {
         this.textureService = textureService;
+        this.entityRenderService = entityRenderService;
     }
 
     public void renderMap(Graphics g, Map map) {
