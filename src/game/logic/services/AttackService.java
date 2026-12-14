@@ -1,6 +1,11 @@
 package game.logic.services;
 
+import game.logic.entities.CombatEntity;
 import game.logic.services.interfaces.IAttackService;
+import game.logic.weapons.attacks.Attack;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Verwaltet alle aktiven Angriffe im Spiel und verteilt den Schaden
@@ -8,17 +13,13 @@ import game.logic.services.interfaces.IAttackService;
  */
 public class AttackService implements IAttackService {
 
-    /** CollisionManager für die Kollisionsprüfung zwischen Angriffen und Entities. */
-    private final CollisionService collisionManager;
+    private final Map<Attack, CombatEntity> attackOwners;
 
-    /**
-     * Erstellt einen neuen AttackManager.
-     *
-     * @param collisionManager CollisionManager für Kollisionsprüfungen
-     * @param registry         EntityRegistry für den Zugriff auf Entities
-     * @param tileManager      TileManager für tile-basierte Berechnungen
-     */
-    public AttackService(CollisionService collisionManager) {
-        this.collisionManager = collisionManager;
+    public AttackService() {
+        attackOwners = new HashMap<>();
+    }
+
+    public CombatEntity getOwner(Attack attack) {
+        return attackOwners.get(attack);
     }
 }

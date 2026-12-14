@@ -2,6 +2,8 @@ package game.logic.entities;
 
 import game.logic.weapons.*;
 import game.gui.Animation;
+import game.util.Vector;
+import game.util.Vector3d;
 
 import java.util.ArrayList;
 
@@ -35,8 +37,8 @@ public class Player extends CombatEntity {
     /**
      * Erstellt einen neuen Spieler und initialisiert alle Komponenten.
      */
-    public Player(int x, int y) {
-        super(x, y, 40, 80, new IronSword());
+    public Player(Vector3d pos) {
+        super(pos, 40, 80, new IronSword());
         attackAnimation = new Animation(8, 3, false);
         walkAnimation = new Animation(15, 3, true);
     }

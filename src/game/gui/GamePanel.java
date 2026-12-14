@@ -1,6 +1,10 @@
 package game.gui;
 
+import com.google.inject.Inject;
+import game.gui.inputs.services.InputService;
 import game.gui.services.RenderService;
+import game.logic.services.GameService;
+import game.util.CameraService;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -10,31 +14,48 @@ import java.awt.event.MouseMotionListener;
 
 public class GamePanel extends JPanel implements MouseListener, MouseMotionListener {
 
+    private static final double UPDATES_PER_SECOND = 100.0;
+
+    private final CameraService cameraService;
+    private final GameService gameService;
+    private final InputService inputService;
     private RenderService renderService;
 
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
 
-    public GamePanel(RenderService renderService) {
+    @Inject
+    public GamePanel(CameraService cameraService, GameService gameService, RenderService renderService, InputService inputService) {
+        this.cameraService = cameraService;
+        this.gameService = gameService;
         this.renderService = renderService;
+        this.inputService = inputService;
         addMouseListener(this);
         addMouseMotionListener(this);
+        addKeyListener(inputService);
+        setFocusable(true);
+        this.grabFocus();
         setPanelSize();
 
         new Thread(
                 () ->{
-                    double timePerFrame = 1000000000.0 / 30; // Nanosekunden pro Frame
+                    double timePerFrame = 1000000000.0 / UPDATES_PER_SECOND; // 100 mal pro Sekunde
                     long lastFrame = System.nanoTime();
                     long now;
                     while (true) {
                         now = System.nanoTime();
                         if (now - lastFrame >= timePerFrame) {
-                            repaint();
+                            tick();
                             lastFrame = now;
                         }
                     }
                 }).start();
+    }
+
+    private void tick() {
+        gameService.tick();
+        repaint();
     }
 
     private void setPanelSize() {
@@ -49,7 +70,8 @@ public class GamePanel extends JPanel implements MouseListener, MouseMotionListe
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        renderService.render(g);
+        Graphics2D g2d = (Graphics2D)g;
+        renderService.render(g2d, gameService);
     }
 
     @Override

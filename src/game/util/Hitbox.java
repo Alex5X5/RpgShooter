@@ -2,14 +2,14 @@ package game.util;
 
 public class Hitbox {
 
-    private double x, y, width, height;
+    private Vector3d pos;
+    private double width, height;
 
     /**
      * Erstellt eine neue Hitbox mit Position, Breite und Höhe.
      */
-    public Hitbox(double x, double y, double width, double height){
-        this.x = x;
-        this.y = y;
+    public Hitbox(Vector3d pos, double width, double height){
+        this.pos = pos;
         this.width = width;
         this.height = height;
     }
@@ -18,14 +18,14 @@ public class Hitbox {
      * Gibt die X-Position der Hitbox zurück.
      */
     public double getX() {
-        return x;
+        return pos.x;
     }
 
     /**
      * Gibt die Y-Position der Hitbox zurück.
      */
     public double getY() {
-        return y;
+        return pos.y;
     }
 
     /**
@@ -43,17 +43,10 @@ public class Hitbox {
     }
 
     /**
-     * Setzt die X-Position der Hitbox.
+     * Setzt die Position der Hitbox.
      */
-    public void setX(double x) {
-        this.x = x;
-    }
-
-    /**
-     * Setzt die Y-Position der Hitbox.
-     */
-    public void setY(double y) {
-        this.y = y;
+    public void setPos(Vector3d pos_) {
+        this.pos.set(pos_);
     }
 
     /**
@@ -61,22 +54,15 @@ public class Hitbox {
      * Gibt true zurück, wenn sich die beiden Hitboxen berühren oder überlappen.
      */
     public boolean intersects(Hitbox otherHitbox) {
-        if (x > otherHitbox.x + otherHitbox.width)
+        if (pos.x > otherHitbox.pos.x + otherHitbox.width)
             return false;
-        if ( x + width < otherHitbox.x )
+        if ( pos.x + width < otherHitbox.pos.x )
             return false;
-        if ( y > otherHitbox.y + otherHitbox.height )
+        if ( pos.y > otherHitbox.pos.y + otherHitbox.height )
             return false;
-        if ( y + height < otherHitbox.y)
+        if ( pos.y + height < otherHitbox.pos.y) {
             return false;
+        }
         return true;
-    }
-
-    /**
-     * Setzt die Position der Hitbox auf die angegebenen X- und Y-Koordinaten.
-     */
-    public void setLocation(double x, double y) {
-        this.x = x;
-        this.y = y;
     }
 }

@@ -1,37 +1,51 @@
 package game.logic.weapons.attacks;
 
 import game.util.Hitbox;
+import game.util.Vector3d;
+
+import java.util.Vector;
 
 public abstract class Attack {
 
     private final double damage;
-    private double x, y;
+    private final double armorPierce;
+    private Vector3d pos;
+    private final int duration; // gibt den Schaden und die Dauer einer Attacke an
+    private int timeAlive = 0; //gibt an, wie lange eine Attacke schon aktiv ist
 
-    private final Hitbox hitbox;
+    protected final Hitbox hitbox;
 
-    public Attack(double damage, double x, double y, double width, double height) {
-        this(damage, x, y, new Hitbox(x, y, width, height));
+    public Attack(double damage, double armorPierce, int duration, Vector3d pos, double width, double height) {
+        this(damage, armorPierce, duration, pos, new Hitbox(pos, width, height));
     }
 
-    public Attack(double damage, double x, double y, Hitbox hitbox) {
+    public Attack(double damage, double armorPierce, int duration, Vector3d pos, Hitbox hitbox) {
         this.damage = damage;
-        this.x = x;
-        this.y = y;
+        this.armorPierce = armorPierce;
+        this.duration = duration;
+        this.pos = pos;
         this.hitbox = hitbox;
     }
 
-    public void setX(double x) {
-        this.x = x;
-        hitbox.setX(x);
+    public void setPos(Vector3d pos) {
+        this.pos = pos;
+        hitbox.setPos(pos);
     }
 
-    public void setY(double y) {
-        this.y = y;
-        hitbox.setY(y);
+    public void update() {
+        timeAlive ++;
+    }
+
+    public boolean isExpired() {
+        return timeAlive >= duration;
     }
 
     public double getDamage() {
         return damage;
+    }
+
+    public double getArmorPierce() {
+        return armorPierce;
     }
 
     public boolean doesHit(Hitbox other)  {

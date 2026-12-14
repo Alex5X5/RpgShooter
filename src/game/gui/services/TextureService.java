@@ -1,6 +1,7 @@
 package game.gui.services;
 
 import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import game.util.Direction;
 import game.logic.map.Tile;
 import game.util.SpriteSheet;
@@ -10,6 +11,7 @@ import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
 
+@Singleton
 public class TextureService {
 
     public static final int TILE_TEXTURE_WIDTH = 16;
@@ -19,13 +21,13 @@ public class TextureService {
 
     public static final int SKILL_NODE_TEXTURE_WIDTH = 512;
     public static final int SKILL_NODE_TEXTURE_HEIGHT = 512;
-    public static final int SKILL_NODE_IMAGE_WIDTH = 512;
-    public static final int SKILL_NODE_IMAGE_HEIGHT = 512;
+    public static final int SKILL_NODE_IMAGE_WIDTH = 75;
+    public static final int SKILL_NODE_IMAGE_HEIGHT = 75;
 
     public static final int PLAYER_TEXTURE_WIDTH = 64;
     public static final int PLAYER_TEXTURE_HEIGHT = 64;
-    public static final int PLAYER_IMAGE_WIDTH = 80;
-    public static final int PLAYER_IMAGE_HEIGHT = 80;
+    public static final int PLAYER_IMAGE_WIDTH = TILE_IMAGE_WIDTH;
+    public static final int PLAYER_IMAGE_HEIGHT = TILE_IMAGE_HEIGHT;
 
     public static final int ENEMY_TEXTURE_WIDTH = 161;
     public static final int ENEMY_TEXTURE_HEIGHT = 161;

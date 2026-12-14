@@ -1,6 +1,7 @@
 package game.gui.services;
 
 import com.google.inject.Inject;
+import game.logic.entities.CombatEntity;
 import game.logic.entities.Door;
 import game.logic.entities.Player;
 import game.logic.entities.Waypoint;
@@ -30,8 +31,10 @@ public class EntityRenderService {
     private void renderPlayer(Graphics2D g2d, Player player) {
         BufferedImage sprite = getPlayerTexture(player);
 
-        int x = (int) Math.round(player.getX() -  TextureService.PLAYER_IMAGE_WIDTH / 2.0);
-        int y = (int) Math.round(player.getY() - TextureService.PLAYER_IMAGE_HEIGHT / 2.0);
+        int x = (int) Math.round(player.getPos().x -  TextureService.PLAYER_IMAGE_WIDTH / 2.0);
+        int y = (int) Math.round(player.getPos().y - TextureService.PLAYER_IMAGE_HEIGHT / 2.0);
+
+
 
         if (sprite != null) {
             g2d.drawImage(sprite, x, y , TextureService.PLAYER_IMAGE_WIDTH, TextureService.PLAYER_IMAGE_HEIGHT, null);
@@ -60,5 +63,9 @@ public class EntityRenderService {
         for (Enemy enemy : enemies) {
 
         }
+    }
+
+    private void drawHealthBar(CombatEntity entity) {
+        
     }
 }

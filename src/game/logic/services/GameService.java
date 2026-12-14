@@ -1,20 +1,27 @@
 package game.logic.services;
 
 import com.google.inject.Inject;
-import game.gui.services.RenderService;
+import com.google.inject.Singleton;
+import game.gui.inputs.services.InputService;
 import game.logic.entities.*;
 import game.logic.map.Map;
 import game.logic.map.Tile;
 import game.logic.map.services.MapLoader;
 import game.logic.services.interfaces.*;
 import game.logic.skilltree.SkillTree;
+import game.logic.weapons.attacks.Attack;
+import game.util.Direction;
+import game.util.Vector3d;
 
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GameService implements IGameService, Runnable {
+@Singleton
+public class GameService implements IGameService {
 
     private final MapLoader mapLoader;
+    private final InputService inputService;
 
     public Map map;
     public final SkillTree skillTree;
@@ -24,14 +31,19 @@ public class GameService implements IGameService, Runnable {
     public ArrayList<Attack> attacks;
 
     public boolean showDeathScreen;
-    public boolean showSkillTreeScreen;
+    public boolean showSkillScreen;
 
     @Inject
-    public GameService(MapLoader mapLoader) {
+    public GameService(MapLoader mapLoader, InputService inputService) {
         this.mapLoader = mapLoader;
+        this.inputService = inputService;
+        inputService.KeyTypedCallbacks.add(this::onKeyTyped);
         skillTree = new SkillTree();
         entities = new ArrayList<>();
+        enemies = new ArrayList<>();
         attacks = new ArrayList<>();
+        showDeathScreen(false);
+        showSkillScreen(false);
         load();
     }
 
@@ -39,31 +51,41 @@ public class GameService implements IGameService, Runnable {
         startOver();
     }
 
-    public void start() {
-        startLoop(this::moveLoop, 30);
-        startLoop(this::tileLoop, 10);
-        startLoop(this::enemyLoop, 30);
-        startLoop(this::attackLoop, 30);
-    }
-
-    private static void startLoop(Runnable action, int frequency) {
-        new Thread(
-            () ->{
-                double timePerFrame = 1000000000.0 / frequency; // Nanosekunden pro Frame
-                long lastFrame = System.nanoTime();
-                long now;
-                while (true) {
-                    now = System.nanoTime();
-                    if (now - lastFrame >= timePerFrame) {
-                        action.run();
-                        lastFrame = now;
-                    }
-                }
-            }).start();
+    public void tick() {
+        tileLoop();
+        moveLoop();
+        enemyLoop();
+        attackLoop();
+        screenLoop();
     }
 
     private void moveLoop() {
+        Player player = map.player;
+        double dx = 0, dy = 0;
+        if (inputService.getHeldKeys().contains(KeyEvent.VK_W)) {
+            player.direction = Direction.Up;
+            dy -= 5;
+        }
+        if (inputService.getHeldKeys().contains(KeyEvent.VK_S)) {
+            player.direction = Direction.Down;
+            dy += 5;
+        }
+        if (inputService.getHeldKeys().contains(KeyEvent.VK_A)) {
+            player.direction = Direction.Left;
+            dx -= 5;
+        }
+        if (inputService.getHeldKeys().contains(KeyEvent.VK_D)) {
+            player.direction = Direction.Right;
+            dx += 5;
+        }
+        player.getPos().add(dx, dy, 0.0);
+        player.setMoving(dx != 0 || dy != 0);
+    }
 
+    private void onKeyTyped(int key) {
+        if (key == KeyEvent.VK_P) {
+            showSkillScreen = !showSkillScreen;
+        }
     }
 
     private void enemyLoop() {
@@ -84,14 +106,40 @@ public class GameService implements IGameService, Runnable {
         for (Attack attack : expired) {
             attacks.remove(attack);
         }
+
+        if (inputService.getHeldKeys().contains(KeyEvent.VK_J)) {
+            if (map.player.weapon.use())
+                attacks.add(map.player.weapon.createAttacK(map.player));
+
+        }
     }
 
     private void tileLoop() {
+        for (Tile[] tiles : map.tiles) {
+            for (Tile tile : tiles) {
+                if (tile.id == 9) {
+                    tile.id = 10;
+                } else if (tile.id == 10) {
+                    tile.id = 9;
+                }
+            }
+        }
+    }
+
+    private void screenLoop() {
 
     }
 
+    public void showDeathScreen(boolean state) {
+        showDeathScreen = state;
+    }
+
+    public void showSkillScreen(boolean state) {
+        showSkillScreen = state;
+    }
+
     private Player spawnPlayer() {
-        return new Player(Tile.WIDTH * 2, Tile.HEIGHT * 2);
+        return new Player(new Vector3d(Tile.WIDTH * 2, Tile.HEIGHT * 2, 0.0));
     }
 
     /**
@@ -111,26 +159,5 @@ public class GameService implements IGameService, Runnable {
      */
     public void respawn() {
         map.player = spawnPlayer();
-    }
-
-    @Override
-    public void run() {
-        double timePerFrame = 1000000000.0 / 30; // Nanosekunden pro Frame
-        long lastFrame = System.nanoTime();
-        long now;
-
-        while (true) {
-            now = System.nanoTime();
-            if (now - lastFrame >= timePerFrame) {
-
-                //collisionService.checkCollisions();                  // Kollisionen aktualisieren
-
-                for (Entity entity : map.enemies) {
-                    entity.update();                           // jede Entity macht ihren Zug
-                }
-
-                lastFrame = now;
-            }
-        }
     }
 }

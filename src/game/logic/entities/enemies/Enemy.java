@@ -3,6 +3,10 @@ package game.logic.entities.enemies;
 import game.logic.entities.*;
 import game.logic.weapons.Weapon;
 import game.services.interfaces.*;
+import game.util.Vector;
+import game.util.Vector3d;
+
+import java.util.ArrayList;
 
 /**
  * Standardgegner, der den Spieler verfolgt, angreift und bei niedrigem Leben flieht.
@@ -48,8 +52,7 @@ public class Enemy extends CombatEntity {
     /**
      * Erstellt einen Gegner mit vollständig anpassbaren Werten.
      *
-     * @param x               X-Koordinate
-     * @param y               Y-Koordinate
+     * @param pos             Position
      * @param width           Breite der Hitbox
      * @param height          Höhe der Hitbox
      * @param health          Maximale Trefferpunkte
@@ -58,8 +61,8 @@ public class Enemy extends CombatEntity {
      * @param horizontalRange Horizontale Angriffsreichweite
      * @param weapon          Die Waffe die der Gegner verwenden soll
      */
-    public Enemy(int x, int y, int width, int height, int health, int defense, int verticalRange, int horizontalRange, Weapon weapon) {
-        super(x, y, width, height, weapon);
+    public Enemy(Vector3d pos, int width, int height, int health, int defense, int verticalRange, int horizontalRange, Weapon weapon) {
+        super(pos, width, height, weapon);
         this.maxHealth = health;
         this.health = health;
         this.defense = defense;
@@ -151,7 +154,11 @@ public class Enemy extends CombatEntity {
      * @param targetPlayer Ziel des Angriffs
      */
     protected void tryAttackEntity(CombatEntity targetPlayer) {
-        direction = getDirectionTo(targetPlayer.getCenter()[0], targetPlayer.getCenter()[1]);
+        direction = getDirectionTo(targetPlayer.getCenter());
         weapon.use();
+    }
+
+    public ArrayList<Enemy> getInViewRange(ArrayList<Enemy> enemies) {
+        return enemies;
     }
 }

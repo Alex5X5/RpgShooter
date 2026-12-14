@@ -2,13 +2,12 @@ package game.gui;
 
 import com.google.inject.*;
 import com.google.inject.Module;
-import game.gui.services.MapRenderService;
-import game.gui.services.RenderService;
-import game.gui.services.SkillTreeRenderService;
-import game.gui.services.TextureService;
-import game.logic.map.services.MapLoader;
-import game.logic.services.GameService;
-import game.logic.services.interfaces.IGameService;
+import game.gui.services.*;
+import game.gui.inputs.services.*;
+import game.logic.map.services.*;
+import game.logic.services.*;
+import game.logic.services.interfaces.*;
+import game.util.CameraService;
 
 public class App {
 
@@ -31,13 +30,15 @@ public class App {
         return Guice.createInjector(new Module() {
             @Override
             public void configure(Binder binder) {
+                binder.bind(CameraService.class);
+                binder.bind(InputService.class);
                 binder.bind(MapLoader.class);
                 binder.bind(IGameService.class).to(GameService.class);
                 binder.bind(TextureService.class);
                 binder.bind(MapRenderService.class);
                 binder.bind(SkillTreeRenderService.class);
                 binder.bind(RenderService.class);
-
+                binder.bind(GamePanel.class);
             }
         });
     }

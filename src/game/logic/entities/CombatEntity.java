@@ -3,6 +3,7 @@ package game.logic.entities;
 import game.logic.weapons.Weapon;
 import game.util.Direction;
 import game.util.Vector;
+import game.util.Vector3d;
 
 public class CombatEntity extends Entity {
 
@@ -15,8 +16,8 @@ public class CombatEntity extends Entity {
 
     private boolean isAttacking = false;
 
-    public CombatEntity(double x, double y, int width, int height, Weapon weapon) {
-        super(x, y, width, height);
+    public CombatEntity(Vector3d pos, int width, int height, Weapon weapon) {
+        super(pos, width, height);
         this.weapon = weapon;
     }
 
@@ -46,10 +47,8 @@ public class CombatEntity extends Entity {
 
     protected void applyKnockback(double kb){
         Direction dir = Direction.Down;
-        double x = getX();
-        double y = getY();
-        Vector kbVector = new Vector(x, y, x+getOffsetCoords(dir)[0], y+getOffsetCoords(dir)[1]);
-        kbVector.setLength(kb);
+        Vector3d kbVector = getDirVector(dir).sub(getPos());
+        kbVector.nor().scl(kb);
         move(kbVector);
     }
 

@@ -2,7 +2,7 @@ package game.logic.entities;
 
 import game.util.Direction;
 import game.util.Hitbox;
-import game.util.Vector;
+import game.util.Vector3d;
 
 /**
  * Abstrakte Basisklasse für alle Entities im Spiel.
@@ -17,11 +17,8 @@ public abstract class Entity {
     /** Breite der Entity in Pixeln. */
     protected int width;
 
-    /** X-Koordinate der Entity. */
-    protected double x;
-
-    /** Y-Koordinate der Entity. */
-    protected double y;
+    /** die Position der Entity. */
+    private Vector3d pos;
 
     /** Standardgeschwindigkeit der Entity. */
     protected double defaultSpeed = 5;
@@ -41,17 +38,14 @@ public abstract class Entity {
     /**
      * Erstellt eine neue Entity mit AttackRegistry.
      *
-     * @param x              X-Koordinate
-     * @param y              Y-Koordinate
      * @param width          Breite der Entity
      * @param height         Höhe der Entity
      */
-    public Entity(double x, double y, int width, int height) {
-        this.x = x;
-        this.y = y;
+    public Entity(Vector3d pos, int width, int height) {
+        this.pos = pos;
         this.width = width;
         this.height = height;
-        hurtbox = new Hitbox(x, y, width, height);
+        hurtbox = new Hitbox(pos, width, height);
         dead = false;
     }
 
@@ -62,48 +56,13 @@ public abstract class Entity {
      */
     public Hitbox getHurtbox() { return hurtbox; }
 
-    /**
-     * Gibt die Z-Ebene der Entity zurück.
-     *
-     * @return Z-Ebene
-     */
-    public int getZ() { return z; }
+    public Vector3d getPos() {
+        return pos;
+    }
 
-    /**
-     * Setzt die Z-Ebene der Entity.
-     *
-     * @param z Neue Z-Ebene
-     */
-    public void setZ(int z) { this.z = z; }
-
-    /**
-     * Gibt die X-Koordinate der Entity zurück.
-     *
-     * @return X-Koordinate
-     */
-    public double getX() { return x; }
-
-    /**
-     * Setzt die X-Koordinate der Entity.
-     *
-     * @param x Neue X-Koordinate
-     */
-    public void setX(double x) { this.x = x; }
-
-    /**
-     * Gibt die Y-Koordinate der Entity zurück.
-     *
-     * @return Y-Koordinate
-     */
-    public double getY() { return y; }
-
-    /**
-     * Setzt die Y-Koordinate der Entity.
-     *
-     * @param y Neue Y-Koordinate
-     */
-    public void setY(double y) {
-        this.y = y;
+    public void setPos(Vector3d pos_) {
+        this.pos.set(pos_);
+        this.hurtbox.setPos(pos_);
     }
 
     /**
@@ -131,10 +90,8 @@ public abstract class Entity {
      *
      * @return Array mit X- und Y-Koordinate des Mittelpunkts
      */
-    public double[] getCenter() {
-        double cX = x + width / 2;
-        double cY = y + height / 2;
-        return new double[]{cX, cY};
+    public Vector3d getCenter() {
+        return pos.cpy().add(new Vector3d(width, height, 0.0).scl(0.5));
     }
 
     /**
@@ -142,9 +99,8 @@ public abstract class Entity {
      *
      * @param vector Bewegungsvektor
      */
-    public void move(Vector vector) {
-        x += vector.getOffsetX();
-        y += vector.getOffsetY();
+    public void move(Vector3d vector) {
+        pos.add(vector);
     }
 
     /**
@@ -152,17 +108,16 @@ public abstract class Entity {
      * Gibt die Richtungskonstante (NORTH, EAST, SOUTH, WEST) zurück
      * die am besten zur Richtung zum Ziel passt.
      *
-     * @param targetX X-Koordinate des Ziels
-     * @param targetY Y-Koordinate des Ziels
+     * @param relative position des Ziels
      * @return Richtungskonstante
      */
-    protected Direction getDirectionTo(double targetX, double targetY) {
-        double xDis = Math.abs(x - targetX);
-        double yDis = Math.abs(y - targetY);
+    protected Direction getDirectionTo(Vector3d relative) {
+        double xDis = Math.abs(pos.x - relative.x);
+        double yDis = Math.abs(pos.y - relative.y);
         if (xDis > yDis){
-            return (x - targetX > 0) ? Direction.Left : Direction.Right;
+            return (pos.x - relative.x > 0) ? Direction.Left : Direction.Right;
         } else {
-            return (y - targetY > 0) ? Direction.Up : Direction.Down;
+            return (pos.y - relative.y > 0) ? Direction.Up : Direction.Down;
         }
     }
 
@@ -172,11 +127,11 @@ public abstract class Entity {
      * @param dir Richtungskonstante (NORTH, EAST, SOUTH, WEST)
      * @return Array mit X- und Y-Versatz
      */
-    public int[] getOffsetCoords(Direction dir) {
-        if (dir == Direction.Up) return new int[] {0, -1};
-        if (dir == Direction.Left)  return new int[] {1, 0};
-        if (dir == Direction.Down) return new int[] {0, 1};
-        return new int[] {-1, 0};
+    public Vector3d getDirVector(Direction dir) {
+        if (dir == Direction.Up) return new Vector3d(-1.0, 0.0, 0.0);
+        if (dir == Direction.Down) return new Vector3d(1.0, 0.0, 0.0);
+        if (dir == Direction.Left)  return new Vector3d(0.0, -1.0, 0.0);
+        return new Vector3d(0.0, 1.0, 0.0);
     }
 
     /**

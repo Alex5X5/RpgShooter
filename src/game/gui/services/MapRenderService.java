@@ -12,18 +12,16 @@ import java.util.ArrayList;
 public class MapRenderService {
 
     private final TextureService textureService;
-    private final EntityRenderService entityRenderService;
 
     public static final int DOOR_WIDTH = 10;
     public static final int DOOR_HEIGHT = Tile.HEIGHT;
 
     @Inject
-    public MapRenderService(TextureService textureService, EntityRenderService entityRenderService) {
+    public MapRenderService(TextureService textureService) {
         this.textureService = textureService;
-        this.entityRenderService = entityRenderService;
     }
 
-    public void renderMap(Graphics g, Map map) {
+    public void renderMap(Graphics2D g, Map map) {
         for(int row = 0; row < map.rows; row++) {
             for(int col = 0; col < map.cols; col++) {
 
@@ -43,17 +41,17 @@ public class MapRenderService {
         renderWaypoints(g, map.waypoints);
     }
 
-    private void renderDoors(Graphics g, ArrayList<Door> doors) {
+    private void renderDoors(Graphics2D g, ArrayList<Door> doors) {
         for(Door door : doors) {
             g.setColor(door.isOpen() ? Color.GREEN : Color.GRAY);
-            g.fillRect((int) Math.round(door.getX()), (int) Math.round(door.getY()), 10, 120);
+            g.fillRect((int) Math.round(door.getPos().x), (int) Math.round(door.getPos().y), 10, 120);
         }
     }
 
-    private void renderWaypoints(Graphics g, ArrayList<Waypoint> waypoints) {
+    private void renderWaypoints(Graphics2D g, ArrayList<Waypoint> waypoints) {
         for(Waypoint waypoint : waypoints) {
             g.setColor(waypoint.isUsed() ? Color.BLUE : Color.RED);
-            g.fillRect((int) Math.round(waypoint.getX()), (int) Math.round(waypoint.getY()), DOOR_WIDTH, DOOR_HEIGHT);
+            g.fillRect((int) Math.round(waypoint.getPos().y), (int) Math.round(waypoint.getPos().y), DOOR_WIDTH, DOOR_HEIGHT);
         }
     }
 }

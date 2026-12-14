@@ -3,6 +3,7 @@ package game.logic.services;
 import game.logic.entities.Entity;
 import game.logic.map.Tile;
 import game.util.Vector;
+import game.util.Vector3d;
 
 /**
  * Verwaltet die Bewegung von Entities auf der Map.
@@ -11,8 +12,7 @@ import game.util.Vector;
  */
 public class MovementService {
 
-    private double waterSpeed = 1.1;
-    private int test = 2;
+    private static final double waterSpeed = 1.1;
 
     /**
      * Bewegt eine beliebige Entity um den angegebenen Versatz.
@@ -28,40 +28,40 @@ public class MovementService {
         int tileSize = Tile.WIDTH;
         int playerWidth = (int)entity.getWidth();
         int playerHeight = (int)entity.getHeight();
-        double newX = entity.getX() + dx;
-        double newY = entity.getY() + dy;
+        double entityX = entity.getPos().x;
+        double entityY = entity.getPos().y;
+        double newX = entity.getPos().x + dx;
+        double newY = entity.getPos().y + dy;
 
         // X-Kollision rechts prüfen
         if (dx > 0) {
             double right = newX + playerWidth - 1;
             int tileCol = (int) (right / tileSize);
-            int tileRowTop = (int) (entity.getY() / tileSize);
-            int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
+            int tileRowTop = (int) (entityX / tileSize);
+            int tileRowBottom = (int) ((entityY + playerHeight - 1) / tileSize);
             if (isWall(tileRowTop, tileCol) || isWall(tileRowBottom, tileCol)) {
                 newX = tileCol * tileSize - playerWidth;
             } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
-                newX = newX -waterSpeed;
-                if(entity.getX()>newX){
-                    newX = newX+waterSpeed;
+                newX = newX - waterSpeed;
+                if(entity.getPos().x > newX){
+                    newX = newX + waterSpeed;
                 }
             }
             // X-Kollision links prüfen
         } else if (dx < 0) {
             double left = newX;
             int tileCol = (int) (left / tileSize);
-            int tileRowTop = (int) (entity.getY() / tileSize);
-            int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
+            int tileRowTop = (int) (entityY / tileSize);
+            int tileRowBottom = (int) ((entityY + playerHeight - 1) / tileSize);
             if (isWall(tileRowTop, tileCol) || isWall(tileRowBottom, tileCol)) {
                 newX = (tileCol + 1) * tileSize;
             } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
                 newX = newX +waterSpeed;
-                if(entity.getX()<newX){
+                if(entity.getPos().x < newX){
                     newX = newX-waterSpeed;
                 }
             }
         }
-
-        entity.setX(newX);
 
         // Y-Kollision unten prüfen
         if (dy > 0) {
@@ -73,7 +73,7 @@ public class MovementService {
                 newY = tileRow * tileSize - playerHeight;
             } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
                 newY = newY -waterSpeed;
-                if(entity.getY()>newY){
+                if(entityY>newY){
                     newY = newY+waterSpeed;
                 }
             }
@@ -87,14 +87,14 @@ public class MovementService {
                 newY = (tileRow + 1) * tileSize;
             } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
                 newY = newY +waterSpeed;
-                if(entity.getY()<newY){
+                if(entityY<newY){
                     newY = newY-waterSpeed;
                 }
             }
         }
 
-        entity.setY(newY);
-        entity.getHurtbox().setLocation((int) newX, (int) newY);
+
+        entity.setPos(new Vector3d(newX, newY, 0));
     }
 
     /**

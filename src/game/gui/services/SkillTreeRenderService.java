@@ -39,8 +39,8 @@ public class SkillTreeRenderService {
 
     private void renderSkillNode(Graphics g, SkillTreeNode node) {
         BufferedImage image = textureService.skillTextures.get(node.skill.id);
-        int x = node.x;
-        int y = node.y;
+        int x = node.x - TextureService.SKILL_NODE_IMAGE_WIDTH / 2;
+        int y = node.y - TextureService.SKILL_NODE_IMAGE_HEIGHT / 2;
         int width = TextureService.SKILL_NODE_IMAGE_WIDTH;
         int height = TextureService.SKILL_NODE_IMAGE_HEIGHT;
         g.drawImage(image, x, y, width, height, null);

@@ -12,6 +12,7 @@ import game.logic.entities.enemies.ExplodeEnemy;
 import game.logic.entities.enemies.MeleeEnemy;
 import game.logic.map.*;
 import game.logic.map.data.MapData;
+import game.util.Vector3d;
 import global.GlobalVariables;
 
 public class MapLoader {
@@ -71,9 +72,9 @@ public class MapLoader {
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 if(data.entityMap[row][col] == 1) {
-                    map.player = new Player(col * Tile.WIDTH, row * Tile.HEIGHT);
+                    map.player = new Player(new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0));
                 } else {
-                    spawnEntity(map, data.entityMap[row][col], col*Tile.WIDTH, row*Tile.HEIGHT);
+                    spawnEntity(map, data.entityMap[row][col], new Vector3d(col*Tile.WIDTH, row*Tile.HEIGHT, 0.0));
                 }
             }
         }
@@ -93,70 +94,69 @@ public class MapLoader {
      * Je nach ID werden Spieler, Türen, Waypoints oder verschiedene Gegnertypen erzeugt.
      *
      * @param entityId ID, welche die Art der Entity festlegt
-     * @param x x-Koordinate, an welcher die Entity gespawnt werden soll
-     * @param y y-Koordinate, an welcher die Entity gespawnt werden soll
+     * @param pos Koordinate, an welcher die Entity gespawnt werden soll
      */
-    public void spawnEntity(Map map, int entityId, int x, int y) {
+    public void spawnEntity(Map map, int entityId, Vector3d pos) {
         switch(entityId) {
             case 1:
-                new Player(x, y);
+                new Player(pos);
                 break;
             case 2:
-                map.doors.add(new Door(x, y));
+                map.doors.add(new Door(pos));
                 break;
             case 3:
-                map.waypoints.add(new Waypoint(x, y));
+                map.waypoints.add(new Waypoint(pos));
                 break;
             case 10:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 11:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 12:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 13:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 14:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 15:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 16:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 20:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 21:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 22:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 23:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 24:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 25:
-                map.enemies.add(new MeleeEnemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20));
+                map.enemies.add(new MeleeEnemy(pos, 60, 60, 20, 5, 0, 120, 60, 20));
                 break;
             case 30:
-                map.enemies.add(new ExplodeEnemy(x, y , 60, 60, 20));
+                map.enemies.add(new ExplodeEnemy(pos, 60, 60, 20));
                 break;
             case 31:
-                map.enemies.add(new ExplodeEnemy(x, y , 30, 30, 30));
+                map.enemies.add(new ExplodeEnemy(pos, 30, 30, 30));
                 break;
             case 32:
-                map.enemies.add(new ExplodeEnemy(x, y , 80, 80, 50));
+                map.enemies.add(new ExplodeEnemy(pos, 80, 80, 50));
                 break;
             case 40:
-                map.enemies.add( new Boss(x, y , 100, 100, 500, 15, 75, 1250, 5000));
+                map.enemies.add( new Boss(pos, 100, 100, 500, 15, 75, 1250, 5000));
                 break;
             default:
                 break;

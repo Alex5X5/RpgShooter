@@ -1,11 +1,13 @@
 package game.logic.entities;
 
+import game.util.Vector3d;
+
 public class Door extends Entity {
 
     private boolean open;
 
-    public Door(double x, double y) {
-        super(x, y, 10, 120);
+    public Door(Vector3d pos) {
+        super(pos, 10, 120);
         this.open = false;
     }
 

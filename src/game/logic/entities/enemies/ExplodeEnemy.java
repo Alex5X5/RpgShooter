@@ -1,6 +1,7 @@
 package game.logic.entities.enemies;
 
 import game.logic.weapons.ExplodeWeapon;
+import game.util.Vector3d;
 
 /**
  * Gegner der sich auf den Spieler zubewegt und explodiert
@@ -25,8 +26,8 @@ public class ExplodeEnemy extends Enemy {
     /**
      * Erstellt einen neuen ExplodeEnemy.
      */
-    public ExplodeEnemy(int x, int y, int width, int height, double damage) {
-        super(x, y, width, height,1, 0, 300, 300, new ExplodeWeapon(damage));
+    public ExplodeEnemy(Vector3d pos, int width, int height, double damage) {
+        super(pos, width, height,1, 0, 300, 300, new ExplodeWeapon(damage));
         health = 1;
         pointsOnDeath = 3;
     }

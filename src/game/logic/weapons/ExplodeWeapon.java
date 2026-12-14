@@ -15,8 +15,7 @@ public class ExplodeWeapon extends Weapon {
     public Attack createAttacK(CombatEntity attacker) {
         return new ExplosionAttack(
                 damage,
-                attacker.getX() - attacker.getWidth() / 2.0,
-                attacker.getY() -attacker.getHeight() / 2.0,
+                attacker.getCenter(),
                 100,
                 100);
     }
