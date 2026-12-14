@@ -1,27 +1,29 @@
 package game.logic.services;
 
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+
 import game.gui.inputs.services.InputService;
+
 import game.logic.entities.*;
-import game.logic.map.Map;
-import game.logic.map.Tile;
+import game.logic.map.*;
 import game.logic.map.services.MapLoader;
 import game.logic.services.interfaces.*;
 import game.logic.skilltree.SkillTree;
 import game.logic.weapons.attacks.Attack;
-import game.util.Direction;
-import game.util.Vector3d;
 
-import java.awt.event.KeyEvent;
-import java.util.ArrayList;
-import java.util.List;
+import game.util.*;
 
 @Singleton
 public class GameService implements IGameService {
 
     private final MapLoader mapLoader;
     private final InputService inputService;
+    private final CameraService cameraService;
 
     public Map map;
     public final SkillTree skillTree;
@@ -34,9 +36,10 @@ public class GameService implements IGameService {
     public boolean showSkillScreen;
 
     @Inject
-    public GameService(MapLoader mapLoader, InputService inputService) {
+    public GameService(MapLoader mapLoader, InputService inputService, CameraService cameraService) {
         this.mapLoader = mapLoader;
         this.inputService = inputService;
+        this.cameraService = cameraService;
         inputService.KeyTypedCallbacks.add(this::onKeyTyped);
         skillTree = new SkillTree();
         entities = new ArrayList<>();
@@ -44,10 +47,6 @@ public class GameService implements IGameService {
         attacks = new ArrayList<>();
         showDeathScreen(false);
         showSkillScreen(false);
-        load();
-    }
-
-    private void load() {
         startOver();
     }
 
@@ -80,6 +79,7 @@ public class GameService implements IGameService {
         }
         player.getPos().add(dx, dy, 0.0);
         player.setMoving(dx != 0 || dy != 0);
+        cameraService.centerTowards(player.getCenter());
     }
 
     private void onKeyTyped(int key) {
@@ -127,6 +127,7 @@ public class GameService implements IGameService {
     }
 
     private void screenLoop() {
+        cameraService.centerTowards(map.player.getCenter());
 
     }
 
@@ -151,6 +152,7 @@ public class GameService implements IGameService {
 
         // Map von vorne laden
         map = mapLoader.buildMap();
+        cameraService.setWorldSize((int) map.width, (int) map.height);
     }
 
     /**

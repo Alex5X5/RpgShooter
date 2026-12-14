@@ -1,20 +1,21 @@
 package game.gui.services;
 
-import com.google.inject.Inject;
-import game.logic.entities.*;
-import game.logic.map.Map;
-import game.logic.services.GameService;
-import game.logic.weapons.attacks.Attack;
-import game.logic.weapons.attacks.MeleeeAttack;
-import game.logic.weapons.attacks.PoisonCloud;
-
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+
+import com.google.inject.Inject;
+
+import game.logic.entities.*;
+import game.logic.services.GameService;
+import game.logic.services.interfaces.*;
+import game.logic.weapons.attacks.*;
+
+import game.util.*;
 
 public class RenderService {
 
     private final TextureService textureService;
+    private final CameraService cameraService;
     private final MapRenderService mapRenderService;
     private final SkillTreeRenderService skillTreeRenderService;
     private final EntityRenderService entityRenderService;
@@ -22,17 +23,21 @@ public class RenderService {
     private int scale = 1;
 
     @Inject
-    public RenderService(TextureService textureService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService, EntityRenderService entityRenderService) {
+    public RenderService(TextureService textureService, CameraService cameraService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService, EntityRenderService entityRenderService) {
         this.textureService = textureService;
+        this.cameraService = cameraService;
         this.mapRenderService = mapRenderService;
         this.skillTreeRenderService = skillTreeRenderService;
         this.entityRenderService = entityRenderService;
     }
 
-    public void render(Graphics2D g, GameService gameService) {
-        mapRenderService.renderMap(g, gameService.map);
-        entityRenderService.renderEntitties(g, gameService.map);
-        renderAttacks(g, gameService.attacks);
+    public void render(Graphics g, GameService gameService) {
+        Vector3d cameraPos = cameraService.getPos();
+        Graphics2D g2d = (Graphics2D)g;
+        g2d.translate(-cameraPos.x, -cameraPos.y);
+        mapRenderService.renderMap(g2d, gameService.map);
+        entityRenderService.renderEntitties(g2d, gameService.map);
+        renderAttacks(g2d, gameService.attacks);
         if (gameService.showDeathScreen) {
             renderDeathScreen(g);
         } else if (gameService.showSkillScreen) {

@@ -1,15 +1,16 @@
 package game.util;
 
 import com.google.inject.Inject;
-import game.logic.entities.Player;
+import com.google.inject.Singleton;
 
+@Singleton
 public class CameraService {
     //top left coordinates
     private Vector3d pos;
 
     //camera dimensions
-    private final double viewWidth;
-    private final double viewHeight;
+    private int screenWidth = 100;
+    private int screenHeight = 100;
 
     //gameWorld boundaries
     private int worldWidth = 100;
@@ -22,32 +23,35 @@ public class CameraService {
     @Inject
     public CameraService() {
         this.pos = new Vector3d(0.0, 0.0, 0.0);
-        viewWidth = 100;
-        viewHeight = 100;
+        screenWidth = 500;
+        screenHeight = 300;
     }
 
-    /**
-     * Aktualisiert die Kameraposition anhand der aktuellen Spielerposition.
-     * Die Kamera bewegt sich weich in Richtung des Spielers und bleibt innerhalb der Weltgrenzen.
-     */
-    public void update(Player player) {
+    public void centerTowards(Vector3d center) {
         //center of player - half view dimension = new position of camera
-        Vector3d targetPos = player
-                .getPos()
+        Vector3d targetPos = center
                 .cpy()
-                .add(new Vector3d(player.getWidth(), player.getHeight(), 0.0).scl(0.5))
-                .sub(new Vector3d(viewWidth, viewHeight, 0.0).scl(0.5));
-
-        pos.add(pos.cpy().sub(targetPos)).scl(0.1);
+                .sub(new Vector3d(screenWidth, screenHeight, 0.0).scl(0.5));
         //damit die Camera nicht out of bounds schauen kann
+        pos.add(targetPos.cpy().sub(pos).scl(0.1));
         if(pos.x < 0)
             pos.x = 0;
         if(pos.y < 0)
             pos.y = 0;
-        if(pos.x > worldWidth - viewWidth)
-            pos.x = worldWidth - viewWidth;
-        if(pos.y > worldHeight - viewHeight)
-            pos.y = worldHeight - viewHeight;
+        if(pos.x > worldWidth - screenWidth)
+            pos.x = worldWidth - screenWidth;
+        if(pos.y > worldHeight - screenHeight)
+            pos.y = worldHeight - screenHeight;
+    }
+
+    public void setWorldSize(int width, int height) {
+        this.worldWidth = width;
+        this.worldHeight = height;
+    }
+
+    public void setScreenSize(int width, int height) {
+        this.screenWidth = width;
+        this.screenHeight = height;
     }
 
     /**

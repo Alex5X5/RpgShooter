@@ -61,6 +61,7 @@ public class GamePanel extends JPanel implements MouseListener, MouseMotionListe
     private void setPanelSize() {
         Dimension size = new Dimension(1920, 1080);
         setPreferredSize(size);
+        cameraService.setScreenSize(size.width, size.height);
     }
 
     /**
@@ -70,8 +71,7 @@ public class GamePanel extends JPanel implements MouseListener, MouseMotionListe
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D)g;
-        renderService.render(g2d, gameService);
+        renderService.render(g, gameService);
     }
 
     @Override
