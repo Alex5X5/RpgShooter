@@ -70,7 +70,7 @@ public class TextureService {
         final int textureCount = 13;
         SpriteSheet ss = new SpriteSheet("AbilitySpritesheet.png", SKILL_NODE_TEXTURE_WIDTH, SKILL_NODE_TEXTURE_HEIGHT);
         BufferedImage[][] subImages = ss.toTextures(1, textureCount);
-        String[] skillIds = {"damage1", "damage2", "crit", "crit2", "heal", "defense1", "defense2", "parry", "lifesteal", "earthquake", "speed" ,"dash", "poison" };
+        String[] skillIds = {"damage1", "damage2", "crit1", "crit2", "heal", "defense1", "defense2", "parry", "lifesteal", "earthquake", "speed" ,"dash", "poison" };
         Map<String, BufferedImage> textures = new HashMap<>();
         for(int i=0; i<textureCount; i++){
             textures.put(skillIds[i], subImages[0][i]);

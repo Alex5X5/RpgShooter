@@ -14,6 +14,8 @@ public class SkillTreeRenderService {
     public static final int SKILL_ROW_3 = SkillTree.SKILL_ROW_3;
     public static final int SKILL_ROW_4 = SkillTree.SKILL_ROW_4;
     public static final int SKILL_ROW_5 = SkillTree.SKILL_ROW_5;
+    public static final int SKILL_ROW_6 = SkillTree.SKILL_ROW_6;
+    public static final int SKILL_ROW_7 = SkillTree.SKILL_ROW_7;
     public static final int SKILL_COLUMN_1 = SkillTree.SKILL_COLUMN_1;
     public static final int SKILL_COLUMN_2 = SkillTree.SKILL_COLUMN_2;
     public static final int SKILL_COLUMN_3 = SkillTree.SKILL_COLUMN_3;
@@ -58,18 +60,20 @@ public class SkillTreeRenderService {
         g.setColor(new Color(0, 0, 0, 180));
         g.drawRect(0, 0, width, height);
         g.fillRect(0, 0, width, height);
-        g.drawLine(SKILL_COLUMN_1, (SKILL_ROW_1 + SKILL_ROW_2)/2, SKILL_COLUMN_2, SKILL_ROW_1);
-        g.drawLine(SKILL_COLUMN_1, (SKILL_ROW_1 + SKILL_ROW_2)/2, SKILL_COLUMN_2, SKILL_ROW_2);
-        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_3, SKILL_COLUMN_2, SKILL_ROW_3);
-        g.drawLine(SKILL_COLUMN_1, (SKILL_ROW_4 + SKILL_ROW_5)/2, SKILL_COLUMN_2, SKILL_ROW_4);
-        g.drawLine(SKILL_COLUMN_1, (SKILL_ROW_4 + SKILL_ROW_5)/2, SKILL_COLUMN_2, SKILL_ROW_5);
+
+        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_2, SKILL_COLUMN_2, SKILL_ROW_1);
+        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_2, SKILL_COLUMN_2, SKILL_ROW_3);
+        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_4, SKILL_COLUMN_2, SKILL_ROW_4);
+        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_6, SKILL_COLUMN_2, SKILL_ROW_5);
+        g.drawLine(SKILL_COLUMN_1, SKILL_ROW_6, SKILL_COLUMN_2, SKILL_ROW_7);
+
         g.drawLine(SKILL_COLUMN_2, SKILL_ROW_1, SKILL_COLUMN_3, SKILL_ROW_1);
-        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_2, SKILL_COLUMN_3, SKILL_ROW_2);
-        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_3, SKILL_COLUMN_3, SKILL_ROW_2);
         g.drawLine(SKILL_COLUMN_2, SKILL_ROW_3, SKILL_COLUMN_3, SKILL_ROW_3);
-        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_3, SKILL_COLUMN_3, SKILL_ROW_4);
+        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_4, SKILL_COLUMN_3, SKILL_ROW_3);
         g.drawLine(SKILL_COLUMN_2, SKILL_ROW_4, SKILL_COLUMN_3, SKILL_ROW_4);
+        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_4, SKILL_COLUMN_3, SKILL_ROW_5);
         g.drawLine(SKILL_COLUMN_2, SKILL_ROW_5, SKILL_COLUMN_3, SKILL_ROW_5);
+        g.drawLine(SKILL_COLUMN_2, SKILL_ROW_7, SKILL_COLUMN_3, SKILL_ROW_7);
     }
 
 }
