@@ -103,77 +103,7 @@ public class MovementService {
             }
         }
 
-        entity.getPos().set(newX, newY, 0.0);
-    }
-
-    public void moveEntityTest(Entity entity, Vector3d preferredMoveVector, Map map) {
-
-        Vector3d preferredPos = entity.getPos().cpy().add(preferredMoveVector);
-        Hitbox preferredHitbox = new Hitbox(preferredPos, entity.getWidth(), entity.getHeight());
-        Vector3d newPos = preferredPos.cpy();
-
-
-        // X-Kollision rechts prüfen
-        if (preferredMoveVector.x > 0) {
-            Vector3d checkPos = floorToTileGrid(entity.getPos().cpy()).add(TILE_RIGHT_OFFSET);
-            Tile tile = getTileAtPos(checkPos, map);
-            if (tile.solid) {
-                if(preferredHitbox.intersects(tile.hitbox)){
-                    tile.hitbox.alignToLeft(preferredHitbox);
-                    entity.getPos().set(preferredHitbox.getPos());
-                }
-            }
-        // X-Kollision links prüfen
-        } else if (preferredMoveVector.x < 0) {
-            Vector3d checkPos = floorToTileGrid(entity.getPos().cpy()).add(TILE_LEFT_OFFSET);
-            Tile tile = getTileAtPos(checkPos, map);
-            if (tile.solid) {
-                if(preferredHitbox.intersects(tile.hitbox)){
-                    tile.hitbox.alignToRight(preferredHitbox);
-                    entity.getPos().set(preferredHitbox.getPos());
-                }
-            }
-        }
-
-        // Y-Kollision unten prüfen
-        if (preferredMoveVector.y > 0) {
-            Vector3d checkPos = floorToTileGrid(entity.getPos().cpy()).add(TILE_DOWN_OFFSET);
-            Tile tile = getTileAtPos(checkPos, map);
-            if (tile.solid) {
-                if(preferredHitbox.intersects(tile.hitbox)){
-                    tile.hitbox.alignToTop(preferredHitbox);
-                    entity.getPos().set(preferredHitbox.getPos());
-                }
-            }
-        // Y-Kollision oben prüfen
-        } else if (preferredMoveVector.y < 0) {
-            Vector3d checkPos = floorToTileGrid(entity.getPos().cpy()).add(TILE_UP_OFFSET);
-            Tile tile = getTileAtPos(checkPos, map);
-            if (tile.solid) {
-                if(preferredHitbox.intersects(tile.hitbox)){
-                    tile.hitbox.alignToBottom(preferredHitbox);
-                    entity.getPos().set(preferredHitbox.getPos());
-                }
-            }
-        }
-
-        if (entity instanceof Player player)
-            player.setMoving(!preferredPos.idt(player.getPos()));
-        System.out.println("old pos:"+entity.getPos());
-        entity.setPos(newPos);
-        System.out.println("new pos:"+entity.getPos());
-    }
-
-    private Vector3d floorToTileGrid(Vector3d pos) {
-        int row = (int)Math.floor(pos.x / Tile.HEIGHT);
-        int col = (int)Math.floor(pos.y / Tile.HEIGHT);
-        return new Vector3d(row * Tile.HEIGHT, col * Tile.WIDTH, 0.0);
-    }
-
-    private Tile getTileAtPos(Vector3d pos, Map map) {
-        int rowIndex = (int)Math.floor(pos.x / (double)Tile.HEIGHT);
-        int colIndex = (int)Math.floor(pos.y / (double)Tile.HEIGHT);
-        return map.tiles[rowIndex][colIndex];
+        entity.setPos(new Vector3d(newX, newY, 0.0));
     }
 
     /**

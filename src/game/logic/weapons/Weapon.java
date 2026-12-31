@@ -55,7 +55,8 @@ public abstract class Weapon {
     }
 
     private boolean onCooldown() {
-        return System.currentTimeMillis() - lastUsed < attackCooldown;
+        long current = System.currentTimeMillis();
+        return current - lastUsed < attackCooldown;
     }
 
     public abstract Attack createAttack(CombatEntity attacker);

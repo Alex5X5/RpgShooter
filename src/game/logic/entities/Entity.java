@@ -11,15 +11,6 @@ import game.util.Vector3d;
  */
 public abstract class Entity {
 
-    /** Höhe der Entity in Pixeln. */
-    protected int height;
-
-    /** Breite der Entity in Pixeln. */
-    protected int width;
-
-    /** die Position der Entity. */
-    private Vector3d pos;
-
     /** Standardgeschwindigkeit der Entity. */
     protected double defaultSpeed = 5;
 
@@ -42,9 +33,6 @@ public abstract class Entity {
      * @param height         Höhe der Entity
      */
     public Entity(Vector3d pos, int width, int height) {
-        this.pos = pos;
-        this.width = width;
-        this.height = height;
         hitbox = new Hitbox(pos, width, height);
         dead = false;
     }
@@ -65,12 +53,20 @@ public abstract class Entity {
      * @return Position der Entity
      */
     public Vector3d getPos() {
-        return pos;
+        return hitbox.getPos();
     }
 
-    public void setPos(Vector3d pos_) {
-        this.pos.set(pos_);
-        this.hitbox.setPos(pos_);
+    public void setPos(Vector3d pos) {
+        this.hitbox.setPos(pos);
+    }
+
+    /**
+     * Gibt die Breite der Entity zurück.
+     *
+     * @return Breite in Pixeln
+     */
+    public double getWidth() {
+        return hitbox.getWidth();
     }
 
     /**
@@ -78,14 +74,9 @@ public abstract class Entity {
      *
      * @return Höhe in Pixeln
      */
-    public double getHeight() { return height; }
-
-    /**
-     * Gibt die Breite der Entity zurück.
-     *
-     * @return Breite in Pixeln
-     */
-    public double getWidth() { return width; }
+    public double getHeight() {
+        return hitbox.getHeight();
+    }
 
     /**
      * Wird jeden Tick aufgerufen.
@@ -99,7 +90,7 @@ public abstract class Entity {
      * @return Array mit X- und Y-Koordinate des Mittelpunkts
      */
     public Vector3d getCenter() {
-        return pos.cpy().add(width/2.0, height/2.0, 0.0);
+        return getPos().cpy().add(hitbox.getWidth()/2.0, hitbox.getHeight()/2.0, 0.0);
     }
 
     /**
@@ -111,12 +102,12 @@ public abstract class Entity {
      * @return Richtungskonstante
      */
     protected Direction getDirectionTo(Vector3d relative) {
-        double xDis = Math.abs(pos.x - relative.x);
-        double yDis = Math.abs(pos.y - relative.y);
+        double xDis = Math.abs(getPos().x - relative.x);
+        double yDis = Math.abs(getPos().y - relative.y);
         if (xDis > yDis){
-            return (pos.x - relative.x > 0) ? Direction.Left : Direction.Right;
+            return (getPos().x - relative.x > 0) ? Direction.Left : Direction.Right;
         } else {
-            return (pos.y - relative.y > 0) ? Direction.Up : Direction.Down;
+            return (getPos().y - relative.y > 0) ? Direction.Up : Direction.Down;
         }
     }
 
@@ -138,5 +129,7 @@ public abstract class Entity {
      *
      * @return true wenn die Entity tot ist, sonst false
      */
-    public boolean isDead() { return dead; }
+    public boolean isDead() {
+        return dead;
+    }
 }

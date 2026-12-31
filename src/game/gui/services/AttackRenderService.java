@@ -13,7 +13,7 @@ public class AttackRenderService {
         for (Attack attack : attacks) {
             if (attack instanceof MeleeeAttack attack_) {
                 g.setColor(Color.ORANGE);
-                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
+                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().y), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
             } else if (attack instanceof PoisonCloud attack_) {
                 g.setColor(Color.GREEN);
                 g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().y), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));

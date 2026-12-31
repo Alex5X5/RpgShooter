@@ -62,7 +62,7 @@ public class CombatEntity extends Entity {
         Direction dir = Direction.Down;
         Vector3d kbVector = getDirVector(dir).sub(getPos());
         kbVector.nor().scl(kb);
-        //move(kbVector);
+        this.getPos().add(kbVector);
     }
 
     public boolean isAttacking() {

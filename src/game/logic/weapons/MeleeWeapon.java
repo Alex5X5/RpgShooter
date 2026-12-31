@@ -18,31 +18,30 @@ public class MeleeWeapon extends Weapon {
         Vector3d pos;
 
         switch (attacker.direction) {
+            case Up : {
+                height = Tile.HEIGHT;
+                width = Tile.WIDTH * 0.5;
+                pos = attacker.getCenter().sub(width * 0.5, height,0.0);
+                break;
+            }
+            case Down : {
+                height = Tile.HEIGHT;
+                width = Tile.WIDTH * 0.5;
+                pos = attacker.getCenter().sub(width * 0.5, 0.0,0.0);
+                break;
+            }
             case Left : {
                 //das Rectangle wird um 90 Grad gedreht, somit werden height und width vertauscht
-                height = Tile.HEIGHT;
-                width = Tile.WIDTH * 2;
-                pos = attacker.getCenter().sub(0.0, width*0.5,0.0);
+                height = Tile.HEIGHT * 0.5;
+                width = Tile.WIDTH;
+                pos = attacker.getCenter().sub(width, height * 0.5,0.0);
                 break;
             }
             case Right : {
                 //das Rectangle wird um 90 Grad gedreht, somit werden height und width vertauscht
-                height = Tile.HEIGHT;
-                width = Tile.WIDTH * 2;
-                pos = attacker.getCenter().sub(0.0, width*0.5,0.0);
-                break;
-            }
-            case Up : {
-                height = Tile.HEIGHT * 2.0;
+                height = Tile.HEIGHT * 0.5;
                 width = Tile.WIDTH;
-                pos = attacker.getCenter().sub(0.0, width*0.5,0.0);
-                break;
-
-            }
-            case Down : {
-                height = Tile.HEIGHT * 2.0;
-                width = Tile.WIDTH;
-                pos = attacker.getCenter().sub(0.0, width*0.5,0.0);
+                pos = attacker.getCenter().sub(0.0, height * 0.5,0.0);
                 break;
             }
             default:{
