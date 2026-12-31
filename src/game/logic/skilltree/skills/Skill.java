@@ -1,6 +1,6 @@
 package game.logic.skilltree.skills;
 
-import global.GlobalVariables;
+import game.global.GlobalVariables;
 
 public abstract class Skill {
 

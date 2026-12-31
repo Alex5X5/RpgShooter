@@ -4,18 +4,23 @@ import java.util.Arrays;
 
 public class MapData {
 
-    public final int[][] entityMap;
-    public final int[][] tileMap;
+    public int[][] entityMap;
+    public int[][] tileMap;
 
-    public final int rows;
-    public final int cols;
+    public int rows;
+    public int cols;
 
-    public MapData(int[][] entityMap, int[][] tileMap) {
-        this.entityMap = entityMap;
-        this.tileMap = tileMap;
+    public MapData() {
+        this.entityMap = new int[1][0];
+        this.tileMap = new int[1][0];
+    }
 
-        rows = tileMap.length;
-        cols = Arrays
+    public int getRows() {
+        return tileMap.length;
+    }
+
+    public int getCols() {
+        return Arrays
             .stream(tileMap)
             .map(x ->x.length)
             .min(Integer::compareTo)

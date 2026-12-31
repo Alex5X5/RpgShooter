@@ -13,7 +13,7 @@ import game.logic.entities.enemies.MeleeEnemy;
 import game.logic.map.*;
 import game.logic.map.data.MapData;
 import game.util.Vector3d;
-import global.GlobalVariables;
+import game.global.GlobalVariables;
 
 public class MapLoader {
 
@@ -34,7 +34,7 @@ public class MapLoader {
      * Lädt die Mapdaten aus der passenden JSON-Datei.
      * Speichert die Entity-Map und Tile-Map aus der Datei in den entsprechenden Arrays.
      */
-    public MapData fetchMapData() {
+    private MapData fetchMapData() {
 
         if (GlobalVariables.mapIndex > indexLimit) {
             GlobalVariables.mapIndex = indexLimit;
@@ -47,7 +47,7 @@ public class MapLoader {
         }  catch (Exception e) {
             //falls ein Fehler auftritt, wird die Fehlermeldung gedruckt
             e.printStackTrace();
-            return new MapData(new int[0][0], new int[0][0]);
+            return new MapData();
         }
     }
 
@@ -60,12 +60,8 @@ public class MapLoader {
         //Mapdaten werden eingeholt
         MapData data = fetchMapData();
 
-        int rows = data.tileMap.length;
-        int cols = Arrays
-                .stream(data.tileMap)
-                .map(x ->x.length)
-                .min(Integer::compareTo)
-                .orElse(data.tileMap[0].length);
+        int rows = data.getRows();
+        int cols = data.getCols();
 
         Map map = new Map(rows, cols);
 

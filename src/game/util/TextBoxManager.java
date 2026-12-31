@@ -53,7 +53,7 @@ public class TextBoxManager {
         for (TextBox box : textBoxes) {
 
             // Falls eine Box nur in einem bestimmten Level zu sehen ist, wird sie der remove list hinzugefügt
-            if(global.GlobalVariables.level > box.getLevel() && box.getLevel() != 0 ){
+            if(game.global.GlobalVariables.level > box.getLevel() && box.getLevel() != 0 ){
                 removeList.add(box);
             }
             // Falls Boxen ein Zeitlimit haben, wird die zeit, die sie bereits existieren geupdated

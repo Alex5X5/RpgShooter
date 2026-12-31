@@ -19,16 +19,18 @@ public class RenderService {
     private final MapRenderService mapRenderService;
     private final SkillTreeRenderService skillTreeRenderService;
     private final EntityRenderService entityRenderService;
+    private final AttackRenderService attackRenderService;
 
     private int scale = 1;
 
     @Inject
-    public RenderService(TextureService textureService, CameraService cameraService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService, EntityRenderService entityRenderService) {
+    public RenderService(TextureService textureService, CameraService cameraService, MapRenderService mapRenderService, SkillTreeRenderService skillTreeRenderService, EntityRenderService entityRenderService, AttackRenderService attackRenderService) {
         this.textureService = textureService;
         this.cameraService = cameraService;
         this.mapRenderService = mapRenderService;
         this.skillTreeRenderService = skillTreeRenderService;
         this.entityRenderService = entityRenderService;
+        this.attackRenderService = attackRenderService;
     }
 
     public void render(Graphics g, GameService gameService) {
@@ -37,24 +39,12 @@ public class RenderService {
         g2d.translate(-cameraPos.x, -cameraPos.y);
         mapRenderService.renderMap(g2d, gameService.map);
         entityRenderService.renderEntitties(g2d, gameService.map);
-        renderAttacks(g2d, gameService.attacks);
+        attackRenderService.renderAttacks(g2d, gameService.attacks);
         g2d.translate(cameraPos.x, cameraPos.y);
         if (gameService.showDeathScreen) {
             renderDeathScreen(g);
         } else if (gameService.showSkillScreen) {
             skillTreeRenderService.renderSkillTree(g, gameService.skillTree);
-        }
-    }
-
-    private void renderAttacks(Graphics2D g, ArrayList<Attack> attacks) {
-        for (Attack attack : attacks) {
-            if (attack instanceof MeleeeAttack attack_) {
-                g.setColor(Color.ORANGE);
-                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
-            } else if (attack instanceof PoisonCloud attack_) {
-                g.setColor(Color.GREEN);
-                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().y), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
-            }
         }
     }
 

@@ -1,4 +1,4 @@
-package global;
+package game.global;
 
 public class GlobalVariables {
     public static int level;
