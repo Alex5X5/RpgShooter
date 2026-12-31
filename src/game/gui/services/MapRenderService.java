@@ -28,8 +28,8 @@ public class MapRenderService {
                 Tile tile = map.tiles[row][col];
                 g.drawImage(
                         textureService.tileTextures.get(tile.id),
-                        tile.x,
-                        tile.y,
+                        (int) tile.pos.x,
+                        (int) tile.pos.y,
                         TextureService.TILE_IMAGE_WIDTH,
                         TextureService.TILE_IMAGE_HEIGHT,
                         null

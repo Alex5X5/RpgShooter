@@ -12,7 +12,7 @@ public class MeleeWeapon extends Weapon {
         super(id, damage, 0, hitCooldown, 800);
     }
 
-    public Attack createAttacK(CombatEntity attacker) {
+    public Attack createAttack(CombatEntity attacker) {
 
         double width, height;
         Vector3d pos;

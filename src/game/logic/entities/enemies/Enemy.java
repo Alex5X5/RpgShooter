@@ -1,9 +1,9 @@
 package game.logic.entities.enemies;
 
+import game.gui.Animation;
 import game.logic.entities.*;
 import game.logic.weapons.Weapon;
 import game.services.interfaces.*;
-import game.util.Vector;
 import game.util.Vector3d;
 
 import java.util.ArrayList;
@@ -14,6 +14,15 @@ import java.util.ArrayList;
  * für Laufen, Angreifen und Idle.
  */
 public class Enemy extends CombatEntity {
+
+    /** Lauf-Animationen für alle 4 Richtungen (rechts, unten, links, oben). */
+    public Animation walkAnimation;
+
+    /** Angriffs-Animationen für alle 4 Richtungen. */
+    public Animation attackAnimation;
+
+    /** Angriffs-Animationen für alle 4 Richtungen. */
+    public Animation idleAnimation;
 
     /** Gibt an, ob der Gegner sich gerade bewegt. */
     private boolean isMoving = false;
@@ -27,6 +36,7 @@ public class Enemy extends CombatEntity {
     /** Cooldown zwischen zwei Treffern in Ticks. */
     protected int hitCooldown;
 
+    private final ViewField viewField;
     /** Vertikale Angriffsreichweite. */
     protected int verticalRange;
 
@@ -62,13 +72,18 @@ public class Enemy extends CombatEntity {
      * @param weapon          Die Waffe die der Gegner verwenden soll
      */
     public Enemy(Vector3d pos, int width, int height, int health, int defense, int verticalRange, int horizontalRange, Weapon weapon) {
-        super(pos, width, height, weapon);
-        this.maxHealth = health;
-        this.health = health;
+        super(pos, width, height, health, weapon);
         this.defense = defense;
+        this.viewField = new ViewField(getCenter(), verticalRange, horizontalRange);
         this.verticalRange = verticalRange;
         this.horizontalRange = horizontalRange;
         pointsOnDeath = 1;
+    }
+
+    @Override
+    public void setPos(Vector3d pos) {
+        super.setPos(pos);
+        viewField.setPosCenteredArround(getCenter());
     }
 
     /**
@@ -79,27 +94,11 @@ public class Enemy extends CombatEntity {
     @Override
     public void update() {
         //if (player != null && player.getSkillTree() != null && player.getSkillTree().isActive) return;
-
-
         super.update();
-        if (health <= 0) {
-            //registry.unregister(this);
-            return;
+
+        if (getHealthPercent() < FLEE_HEALTH) {
+            flee();
         }
-
-
-        if ((double) health / maxHealth < FLEE_HEALTH) {
-            fleeMode = true;
-        }
-
-        //if (player == null) {
-        //    ArrayList<Entity> inView = getInView();
-        //    for (Entity entity : inView) {
-        //        if (entity instanceof Player) {
-        //            player = (Player) entity;
-        //        }
-        //    }
-        //}
 
         handleMovement();
 
@@ -129,10 +128,9 @@ public class Enemy extends CombatEntity {
      */
     protected void handleMovement() {
         if (fleeMode && !healed) {
-            flee();
             healCounter ++;
             if(healCounter == healTime*120){
-                setHealth(maxHealth);
+                setHealth(getMaxHealth());
                 fleeMode = false;
                 healed = true;
             }
@@ -158,7 +156,11 @@ public class Enemy extends CombatEntity {
         weapon.use();
     }
 
-    public ArrayList<Enemy> getInViewRange(ArrayList<Enemy> enemies) {
-        return enemies;
+    public ArrayList<Entity> getInViewRange(ArrayList<Entity> entities) {
+        return new ArrayList<>(
+                entities
+                    .stream()
+                    .filter(e -> viewField.doesSee(e.getHitbox()))
+                    .toList());
     }
 }

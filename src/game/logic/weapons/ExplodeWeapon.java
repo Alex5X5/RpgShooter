@@ -12,7 +12,7 @@ public class ExplodeWeapon extends Weapon {
 
 
     @Override
-    public Attack createAttacK(CombatEntity attacker) {
+    public Attack createAttack(CombatEntity attacker) {
         return new ExplosionAttack(
                 damage,
                 attacker.getCenter(),

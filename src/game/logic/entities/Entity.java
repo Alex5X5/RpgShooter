@@ -24,7 +24,7 @@ public abstract class Entity {
     protected double defaultSpeed = 5;
 
     /** Hurtbox der Entity für Kollisionsprüfungen. */
-    protected Hitbox hurtbox;
+    protected Hitbox hitbox;
 
     /** Gibt an ob die Entity tot ist. */
     protected boolean dead;
@@ -45,24 +45,32 @@ public abstract class Entity {
         this.pos = pos;
         this.width = width;
         this.height = height;
-        hurtbox = new Hitbox(pos, width, height);
+        hitbox = new Hitbox(pos, width, height);
         dead = false;
     }
 
     /**
-     * Gibt die Hurtbox der Entity zurück.
+     * Gibt die Hitbox der Entity zurück.
      *
-     * @return Hurtbox der Entity
+     * @return Hitbox der Entity
      */
-    public Hitbox getHurtbox() { return hurtbox; }
+    public Hitbox getHitbox() {
+        return hitbox;
+    }
 
+
+    /**
+     * Gibt die Position der Entity zurück.
+     *
+     * @return Position der Entity
+     */
     public Vector3d getPos() {
         return pos;
     }
 
     public void setPos(Vector3d pos_) {
         this.pos.set(pos_);
-        this.hurtbox.setPos(pos_);
+        this.hitbox.setPos(pos_);
     }
 
     /**
@@ -91,16 +99,7 @@ public abstract class Entity {
      * @return Array mit X- und Y-Koordinate des Mittelpunkts
      */
     public Vector3d getCenter() {
-        return pos.cpy().add(new Vector3d(width, height, 0.0).scl(0.5));
-    }
-
-    /**
-     * Bewegt die Entity anhand eines Vektors.
-     *
-     * @param vector Bewegungsvektor
-     */
-    public void move(Vector3d vector) {
-        pos.add(vector);
+        return pos.cpy().add(width/2.0, height/2.0, 0.0);
     }
 
     /**

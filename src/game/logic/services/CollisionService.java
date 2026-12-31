@@ -6,14 +6,14 @@ import java.util.ArrayList;
 
 public class CollisionService {
 
-    private EntityService entityManager;
 
 
-    public CollisionService(EntityService entityManager) {
-        this.entityManager = entityManager;
+    public CollisionService() {
+
     }
 
-    public void checkCollisions() {
+    public void checkCollisions(ArrayList<Entity> entities) {
+
     }
 
 }

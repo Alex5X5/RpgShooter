@@ -2,7 +2,6 @@ package game.logic.weapons;
 
 import game.logic.entities.CombatEntity;
 import game.logic.weapons.attacks.Attack;
-import game.util.Direction;
 
 public abstract class Weapon {
 
@@ -59,5 +58,5 @@ public abstract class Weapon {
         return System.currentTimeMillis() - lastUsed < attackCooldown;
     }
 
-    public abstract Attack createAttacK(CombatEntity attacker);
+    public abstract Attack createAttack(CombatEntity attacker);
 }

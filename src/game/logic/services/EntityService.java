@@ -36,16 +36,6 @@ public class EntityService implements IEntityService {
         return new ArrayList<>(entities);
     }
 
-    //gibt alle game.entities zurück, die im sichtfeld von entity sind
-    public synchronized ArrayList<Entity> getInRange(Entity entity, int rangeX, int rangeY){
-        ViewBox viewBox = new ViewBox(entity.getCenter().x - rangeX/2, entity.getCenter().y -rangeY/2, rangeY, rangeX);//viewBox wird zentriert
-        collisionManager.checkCollisions();//collisions werden geupdatet, da die viewbox am anfang nicht da war | könnte das gameplay langsamer machen
-
-        entities.remove(viewBox);//view box wieder entfernen
-
-        return new ArrayList<>();
-    }
-
     public boolean collidesWith(Entity entity1, Entity entity2) {
         return false;
     }

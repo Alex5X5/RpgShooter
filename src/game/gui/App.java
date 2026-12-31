@@ -3,7 +3,6 @@ package game.gui;
 import com.google.inject.*;
 import com.google.inject.Module;
 import game.gui.services.*;
-import game.gui.inputs.services.*;
 import game.logic.map.services.*;
 import game.logic.services.*;
 import game.logic.services.interfaces.*;
@@ -33,6 +32,7 @@ public class App {
                 binder.bind(CameraService.class);
                 binder.bind(InputService.class);
                 binder.bind(MapLoader.class);
+                binder.bind(MovementService.class);
                 binder.bind(IGameService.class).to(GameService.class);
                 binder.bind(TextureService.class);
                 binder.bind(MapRenderService.class);

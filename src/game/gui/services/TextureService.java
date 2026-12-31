@@ -26,8 +26,8 @@ public class TextureService {
 
     public static final int PLAYER_TEXTURE_WIDTH = 64;
     public static final int PLAYER_TEXTURE_HEIGHT = 64;
-    public static final int PLAYER_IMAGE_WIDTH = TILE_IMAGE_WIDTH;
-    public static final int PLAYER_IMAGE_HEIGHT = TILE_IMAGE_HEIGHT;
+    public static final int PLAYER_IMAGE_WIDTH = 160;
+    public static final int PLAYER_IMAGE_HEIGHT = 160;
 
     public static final int ENEMY_TEXTURE_WIDTH = 161;
     public static final int ENEMY_TEXTURE_HEIGHT = 161;

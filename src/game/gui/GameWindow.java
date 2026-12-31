@@ -1,8 +1,6 @@
 package game.gui;
 
 import com.google.inject.Inject;
-import game.gui.inputs.services.InputService;
-import game.gui.services.RenderService;
 
 import javax.swing.JFrame;
 

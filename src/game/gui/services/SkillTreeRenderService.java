@@ -3,6 +3,7 @@ package game.gui.services;
 import com.google.inject.Inject;
 import game.logic.skilltree.SkillTree;
 import game.logic.skilltree.SkillTreeNode;
+import game.util.CameraService;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -21,12 +22,14 @@ public class SkillTreeRenderService {
     public static final int SKILL_COLUMN_3 = SkillTree.SKILL_COLUMN_3;
 
     private final TextureService textureService;
+    private final CameraService cameraService;
 
     private final int width, height;
 
     @Inject
-    public SkillTreeRenderService(TextureService textureService) {
+    public SkillTreeRenderService(TextureService textureService, CameraService cameraService) {
         this.textureService = textureService;
+        this.cameraService = cameraService;
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         width = (int) screenSize.getWidth();
         height = (int) screenSize.getHeight();
@@ -58,8 +61,7 @@ public class SkillTreeRenderService {
 
     private void renderPaths(Graphics g) {
         g.setColor(new Color(0, 0, 0, 180));
-        g.drawRect(0, 0, width, height);
-        g.fillRect(0, 0, width, height);
+        g.fillRect(0, 0, cameraService.getScreenWidth(), cameraService.getScreenWidth());
 
         g.drawLine(SKILL_COLUMN_1, SKILL_ROW_2, SKILL_COLUMN_2, SKILL_ROW_1);
         g.drawLine(SKILL_COLUMN_1, SKILL_ROW_2, SKILL_COLUMN_2, SKILL_ROW_3);

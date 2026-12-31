@@ -3,7 +3,6 @@ package game.logic.entities.enemies;
 import game.logic.weapons.MeleeWeapon;
 import game.logic.weapons.Weapon;
 import game.gui.Animation;
-import game.util.Vector;
 import game.util.Vector3d;
 
 /**
@@ -58,7 +57,7 @@ public class Boss extends Enemy {
     public void update() {
         super.update();
 
-        if (health < maxHealth/3 && phase == 1) {
+        if (getHealthPercent() < 0.33 && phase == 1) {
             phase = 2;
             healing = true;
             SHOOT_COOLDOWN = 35;
@@ -66,7 +65,7 @@ public class Boss extends Enemy {
 
         if (healing) {
             if (waiting > healTime) {
-                setHealth(health+400);
+                setHealth(getHealth() + 400);
                 healing = false;
                 waiting = 0;
             } else {

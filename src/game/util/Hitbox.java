@@ -14,6 +14,10 @@ public class Hitbox {
         this.height = height;
     }
 
+    public Vector3d getPos(){
+        return pos;
+    }
+
     /**
      * Gibt die X-Position der Hitbox zurück.
      */
@@ -26,6 +30,22 @@ public class Hitbox {
      */
     public double getY() {
         return pos.y;
+    }
+
+    public double getTop() {
+        return getY();
+    }
+
+    public double getBottom() {
+        return getY() + height;
+    }
+
+    public double getLeft() {
+        return getX();
+    }
+
+    public double getRight() {
+        return getX() + width;
     }
 
     /**
@@ -47,6 +67,22 @@ public class Hitbox {
      */
     public void setPos(Vector3d pos_) {
         this.pos.set(pos_);
+    }
+
+    public void alignToTop(Hitbox other) {
+        other.pos.y = getTop() - other.height;
+    }
+
+    public void alignToBottom(Hitbox other) {
+        other.pos.y = getBottom();
+    }
+
+    public void alignToLeft(Hitbox other) {
+        other.pos.x = getLeft() - other.width;
+    }
+
+    public void alignToRight(Hitbox other) {
+        other.pos.x = getRight();
     }
 
     /**

@@ -2,7 +2,6 @@ package game.logic.entities;
 
 import game.logic.weapons.Weapon;
 import game.util.Direction;
-import game.util.Vector;
 import game.util.Vector3d;
 
 public class CombatEntity extends Entity {
@@ -11,13 +10,15 @@ public class CombatEntity extends Entity {
     public double damageModifier;
 
     public double defense;
-    public double health;
-    public double maxHealth;
+    private double health;
+    private double maxHealth;
 
     private boolean isAttacking = false;
 
-    public CombatEntity(Vector3d pos, int width, int height, Weapon weapon) {
+    public CombatEntity(Vector3d pos, int width, int height, double maxHealth, Weapon weapon) {
         super(pos, width, height);
+        this.maxHealth = maxHealth;
+        this.health = maxHealth;
         this.weapon = weapon;
     }
 
@@ -35,6 +36,18 @@ public class CombatEntity extends Entity {
         }
     }
 
+    public double getHealth() {
+        return health;
+    }
+
+    public double getMaxHealth() {
+        return maxHealth;
+    }
+
+    public double getHealthPercent() {
+        return health / maxHealth;
+    }
+
     public boolean isAlive() {
         return health > 0;
     }
@@ -49,7 +62,7 @@ public class CombatEntity extends Entity {
         Direction dir = Direction.Down;
         Vector3d kbVector = getDirVector(dir).sub(getPos());
         kbVector.nor().scl(kb);
-        move(kbVector);
+        //move(kbVector);
     }
 
     public boolean isAttacking() {

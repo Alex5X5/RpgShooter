@@ -28,7 +28,6 @@ public class ExplodeEnemy extends Enemy {
      */
     public ExplodeEnemy(Vector3d pos, int width, int height, double damage) {
         super(pos, width, height,1, 0, 300, 300, new ExplodeWeapon(damage));
-        health = 1;
         pointsOnDeath = 3;
     }
 }

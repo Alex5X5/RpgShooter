@@ -9,27 +9,36 @@ public abstract class Attack {
 
     private final double damage;
     private final double armorPierce;
-    private Vector3d pos;
     private final int duration; // gibt den Schaden und die Dauer einer Attacke an
     private int timeAlive = 0; //gibt an, wie lange eine Attacke schon aktiv ist
 
     protected final Hitbox hitbox;
 
     public Attack(double damage, double armorPierce, int duration, Vector3d pos, double width, double height) {
-        this(damage, armorPierce, duration, pos, new Hitbox(pos, width, height));
+        this(damage, armorPierce, duration, new Hitbox(pos, width, height));
     }
 
-    public Attack(double damage, double armorPierce, int duration, Vector3d pos, Hitbox hitbox) {
+    public Attack(double damage, double armorPierce, int duration, Hitbox hitbox) {
         this.damage = damage;
         this.armorPierce = armorPierce;
         this.duration = duration;
-        this.pos = pos;
         this.hitbox = hitbox;
     }
 
+    public Vector3d getPos() {
+        return hitbox.getPos();
+    }
+
     public void setPos(Vector3d pos) {
-        this.pos = pos;
         hitbox.setPos(pos);
+    }
+
+    public double getWidth() {
+        return hitbox.getWidth();
+    }
+
+    public double getHeight() {
+        return hitbox.getWidth();
     }
 
     public void update() {

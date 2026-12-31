@@ -81,7 +81,8 @@ public class MapLoader {
 
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
-                map.tiles[row][col] = new Tile(col * Tile.WIDTH, row * Tile.HEIGHT, data.tileMap[row][col]);
+                Vector3d pos = new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0);
+                map.tiles[row][col] = new Tile(pos, data.tileMap[row][col]);
             }
         }
 

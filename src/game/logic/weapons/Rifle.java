@@ -10,7 +10,7 @@ public class Rifle extends Weapon {
     }
 
     @Override
-    public Attack createAttacK(CombatEntity attacker) {
+    public Attack createAttack(CombatEntity attacker) {
         return null;
     }
 }

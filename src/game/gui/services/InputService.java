@@ -1,4 +1,4 @@
-package game.gui.inputs.services;
+package game.gui.services;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
@@ -25,6 +25,10 @@ public class InputService implements KeyListener {
 
     public Set<Integer> getHeldKeys() {
         return heldKeys;
+    }
+
+    public boolean isKeyPressed(int key) {
+        return heldKeys.contains(key);
     }
 
     @Override

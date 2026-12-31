@@ -1,5 +1,8 @@
 package game.logic.map;
 
+import game.util.Hitbox;
+import game.util.Vector3d;
+
 public class Tile {
 
     public static int WIDTH = 120;
@@ -7,12 +10,15 @@ public class Tile {
 
     public boolean solid;
 
-    public int x, y;
+    public final Vector3d pos;
     public int id;
 
-    public Tile(int x, int y, int id) {
-        this.x = x;
-        this.y = y;
+    public final Hitbox hitbox;
+
+    public Tile(Vector3d pos, int id) {
+        this.pos = pos;
         this.id = id;
+        this.solid = id < 8;
+        this.hitbox = new Hitbox(pos, WIDTH, HEIGHT);
     }
 }

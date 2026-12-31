@@ -1,7 +1,7 @@
 package game.gui;
 
 import com.google.inject.Inject;
-import game.gui.inputs.services.InputService;
+import game.gui.services.InputService;
 import game.gui.services.RenderService;
 import game.logic.services.GameService;
 import game.util.CameraService;

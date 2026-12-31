@@ -38,6 +38,7 @@ public class RenderService {
         mapRenderService.renderMap(g2d, gameService.map);
         entityRenderService.renderEntitties(g2d, gameService.map);
         renderAttacks(g2d, gameService.attacks);
+        g2d.translate(cameraPos.x, cameraPos.y);
         if (gameService.showDeathScreen) {
             renderDeathScreen(g);
         } else if (gameService.showSkillScreen) {
@@ -49,10 +50,10 @@ public class RenderService {
         for (Attack attack : attacks) {
             if (attack instanceof MeleeeAttack attack_) {
                 g.setColor(Color.ORANGE);
-                g.fillRect((int) Math.round(attack_.getX()), (int) Math.round(attack_.getY()), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
+                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
             } else if (attack instanceof PoisonCloud attack_) {
                 g.setColor(Color.GREEN);
-                g.fillRect((int) Math.round(attack_.getX()), (int) Math.round(attack_.getY()), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
+                g.fillRect((int) Math.round(attack_.getPos().x), (int) Math.round(attack_.getPos().y), (int) Math.round(attack_.getWidth()), (int) Math.round(attack_.getHeight()));
             }
         }
     }

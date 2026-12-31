@@ -2,12 +2,11 @@ package game.logic.services;
 
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
-import java.util.List;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
-import game.gui.inputs.services.InputService;
+import game.gui.services.InputService;
 
 import game.logic.entities.*;
 import game.logic.map.*;
@@ -22,28 +21,26 @@ import game.util.*;
 public class GameService implements IGameService {
 
     private final MapLoader mapLoader;
+    private final MovementService movementService;
     private final InputService inputService;
     private final CameraService cameraService;
 
     public Map map;
     public final SkillTree skillTree;
 
-    public ArrayList<Entity> entities;
-    public ArrayList<CombatEntity> enemies;
     public ArrayList<Attack> attacks;
 
     public boolean showDeathScreen;
     public boolean showSkillScreen;
 
     @Inject
-    public GameService(MapLoader mapLoader, InputService inputService, CameraService cameraService) {
+    public GameService(MapLoader mapLoader, MovementService movementService, InputService inputService, CameraService cameraService) {
         this.mapLoader = mapLoader;
+        this.movementService = movementService;
         this.inputService = inputService;
         this.cameraService = cameraService;
         inputService.KeyTypedCallbacks.add(this::onKeyTyped);
         skillTree = new SkillTree();
-        entities = new ArrayList<>();
-        enemies = new ArrayList<>();
         attacks = new ArrayList<>();
         showDeathScreen(false);
         showSkillScreen(false);
@@ -60,56 +57,51 @@ public class GameService implements IGameService {
 
     private void moveLoop() {
         Player player = map.player;
-        double dx = 0, dy = 0;
-        if (inputService.getHeldKeys().contains(KeyEvent.VK_W)) {
+        Vector3d moveVector = new Vector3d(0.0, 0.0, 0.0);
+        if (inputService.isKeyPressed(KeyEvent.VK_W)) {
             player.direction = Direction.Up;
-            dy -= 5;
+            moveVector.add(0.0, -5.0, 0.0);
         }
-        if (inputService.getHeldKeys().contains(KeyEvent.VK_S)) {
+        if (inputService.isKeyPressed(KeyEvent.VK_S)) {
             player.direction = Direction.Down;
-            dy += 5;
+            moveVector.add(0.0, 5.0, 0.0);
         }
-        if (inputService.getHeldKeys().contains(KeyEvent.VK_A)) {
+        if (inputService.isKeyPressed(KeyEvent.VK_A)) {
             player.direction = Direction.Left;
-            dx -= 5;
+            moveVector.add(-5.0, 0.0, 0.0);
         }
-        if (inputService.getHeldKeys().contains(KeyEvent.VK_D)) {
+        if (inputService.isKeyPressed(KeyEvent.VK_D)) {
             player.direction = Direction.Right;
-            dx += 5;
+            moveVector.add(5.0, 0.0, 0.0);
         }
-        player.getPos().add(dx, dy, 0.0);
-        player.setMoving(dx != 0 || dy != 0);
-        cameraService.centerTowards(player.getCenter());
+        movementService.moveEntity(player, moveVector, map);
     }
 
     private void onKeyTyped(int key) {
         if (key == KeyEvent.VK_P) {
             showSkillScreen = !showSkillScreen;
         }
+        if (key == KeyEvent.VK_K) {
+            showDeathScreen = !showDeathScreen;
+        }
     }
 
     private void enemyLoop() {
-        for (Entity enemy : enemies) {
-            enemy.update();
-        }
+        map.enemies.removeIf(e -> {
+            e.update();
+            return e.isDead();
+        });
     }
 
     private void attackLoop() {
-        List<Attack> expired = new ArrayList<>();
+        attacks.removeIf(a -> {
+            a.update();
+            return a.isExpired();
+        });
 
-        for (Attack attack : attacks) {
-            attack.update();
-            if(attack.isExpired())
-                expired.add(attack);
-        }
-
-        for (Attack attack : expired) {
-            attacks.remove(attack);
-        }
-
-        if (inputService.getHeldKeys().contains(KeyEvent.VK_J)) {
+        if (inputService.isKeyPressed(KeyEvent.VK_J)) {
             if (map.player.weapon.use())
-                attacks.add(map.player.weapon.createAttacK(map.player));
+                attacks.add(map.player.weapon.createAttack(map.player));
 
         }
     }
@@ -128,7 +120,6 @@ public class GameService implements IGameService {
 
     private void screenLoop() {
         cameraService.centerTowards(map.player.getCenter());
-
     }
 
     public void showDeathScreen(boolean state) {
