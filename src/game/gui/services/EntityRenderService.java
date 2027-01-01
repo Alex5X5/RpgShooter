@@ -2,13 +2,8 @@ package game.gui.services;
 
 import com.google.inject.Inject;
 import game.logic.entities.CombatEntity;
-import game.logic.entities.Door;
 import game.logic.entities.Player;
-import game.logic.entities.Waypoint;
-import game.logic.entities.enemies.Boss;
-import game.logic.entities.enemies.Enemy;
-import game.logic.entities.enemies.ExplodeEnemy;
-import game.logic.entities.enemies.MeleeEnemy;
+import game.logic.entities.enemies.*;
 import game.logic.map.Map;
 import game.logic.map.Tile;
 import game.util.Vector3d;
@@ -51,11 +46,12 @@ public class EntityRenderService {
                     .add(spriteOffset);
 
             g2d.drawImage(sprite, (int)drawPos.x, (int)drawPos.y , TextureService.PLAYER_IMAGE_WIDTH, TextureService.PLAYER_IMAGE_HEIGHT, null);
-
+            g2d.setColor(Color.BLUE);
             g2d.drawRect(x, y, width, height);
         } else {
             // Fallback: blaues Rechteck wenn kein Sprite vorhanden
             g2d.setColor(Color.BLUE);
+            g2d.fillRect(x, y, width, height);
         }
     }
 
@@ -93,11 +89,11 @@ public class EntityRenderService {
                         .add(spriteOffset);
 
                 g2d.drawImage(sprite, (int)drawPos.x, (int)drawPos.y , TextureService.ENEMY_IMAGE_WIDTH, TextureService.ENEMY_IMAGE_HEIGHT, null);
-
+                g2d.setColor(Color.RED);
                 g2d.drawRect(x, y, width, height);
             } else {
                 // Fallback: blaues Rechteck wenn kein Sprite vorhanden
-                g2d.setColor(Color.BLUE);
+                g2d.setColor(Color.RED);
                 Vector3d drawPos = enemy
                         .getCenter()
                         .cpy()
@@ -131,6 +127,21 @@ public class EntityRenderService {
             } else {
                 return textureService
                         .meeleEnemyIdleTextures
+                        .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
+            }
+        }
+        if (enemy instanceof RangedEnemy) {
+            if (enemy.isAttacking()) {
+                return textureService
+                        .rangedEnemyAttackTextures
+                        .get(enemy.direction)[enemy.attackAnimation.getCurrentFrame()];
+            } else if (enemy.isMoving()) {
+                return textureService
+                        .rangedEnemyAttackTextures
+                        .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
+            } else {
+                return textureService
+                        .rangedEnemyIdleTextures
                         .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
             }
         }

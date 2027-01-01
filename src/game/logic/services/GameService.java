@@ -24,6 +24,7 @@ import game.util.*;
 public class GameService implements IGameService {
 
     private final MapLoader mapLoader;
+    private final ProgressService progressService;
     private final MovementService movementService;
     private final AttackService attackService;
     private final InputService inputService;
@@ -38,8 +39,9 @@ public class GameService implements IGameService {
     public boolean showSkillScreen;
 
     @Inject
-    public GameService(MapLoader mapLoader, MovementService movementService, AttackService attackService, InputService inputService, CameraService cameraService) {
+    public GameService(MapLoader mapLoader, ProgressService progressService, MovementService movementService, AttackService attackService, InputService inputService, CameraService cameraService) {
         this.mapLoader = mapLoader;
+        this.progressService = progressService;
         this.movementService = movementService;
         this.attackService = attackService;
         this.inputService = inputService;
@@ -67,6 +69,7 @@ public class GameService implements IGameService {
 
     public void tick() {
         tileLoop();
+        mapLoop();
         moveLoop();
         enemyLoop();
         attackLoop();
@@ -122,6 +125,25 @@ public class GameService implements IGameService {
         }
     }
 
+    private void mapLoop() {
+        if (map.enemies.isEmpty()) {
+            map.doors.forEach(d -> d.setOpen(true));
+        }
+
+        for (Door door : map.doors) {
+            if (door.getHitbox().intersects(map.player.getHitbox())) {
+                GlobalVariables.mapIndex ++;
+                map = mapLoader.buildMap(GlobalVariables.mapIndex);
+            }
+        }
+
+        for (Waypoint waypoint : map.waypoints) {
+            if (waypoint.getHitbox().intersects(map.player.getHitbox()) && !waypoint.isUsed()) {
+                progressService.saveProgress(map);
+            }
+        }
+    }
+
     private void screenLoop() {
         cameraService.centerTowards(map.player.getCenter());
     }
@@ -147,7 +169,7 @@ public class GameService implements IGameService {
 
         // Map von vorne laden
         GlobalVariables.mapIndex = 1;
-        map = mapLoader.buildMap();
+        map = mapLoader.buildMap(1);
         cameraService.setWorldSize((int) map.width, (int) map.height);
     }
 

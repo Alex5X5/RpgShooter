@@ -26,6 +26,8 @@ public class Player extends CombatEntity {
     /** Letzte Richtung, um unnötige Animations-Wechsel zu vermeiden. */
     private int lastDirection = -1;
 
+    public int skillPoints = 0;
+
     private boolean moving = false;
     private boolean press = false;
 

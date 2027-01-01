@@ -37,9 +37,9 @@ public class MapLoader {
      * Entfernt alte Entities, behält den Player bei, entfernt Angriffe,
      * spawnt neue Entities und übergibt die TileMap an den TileManager.
      */
-    public Map buildMap() {
+    public Map buildMap(int mapIndex) {
         //Mapdaten werden eingeholt
-        MapData data = fetchMapData();
+        MapData data = fetchMapData(mapIndex);
 
         int rows = data.getRows();
         int cols = data.getCols();
@@ -70,10 +70,10 @@ public class MapLoader {
      * Lädt die Mapdaten aus der passenden JSON-Datei.
      * Speichert die Entity-Map und Tile-Map aus der Datei in den entsprechenden Arrays.
      */
-    private MapData fetchMapData() {
+    private MapData fetchMapData(int mapIndex) {
 
-        if (GlobalVariables.mapIndex > indexLimit) {
-            GlobalVariables.mapIndex = indexLimit;
+        if (mapIndex > indexLimit) {
+            mapIndex = indexLimit;
         }
 
         try {

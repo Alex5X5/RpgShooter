@@ -11,6 +11,10 @@ public class Door extends Entity {
         this.open = false;
     }
 
+    public void setOpen(boolean state) {
+        open = state;
+    }
+
     public boolean isOpen() {
         return open;
     }
