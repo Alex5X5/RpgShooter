@@ -2,10 +2,11 @@ package game.logic.services;
 
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-
+import game.global.GlobalVariables;
 import game.gui.services.InputService;
 
 import game.logic.entities.*;
@@ -13,6 +14,8 @@ import game.logic.map.*;
 import game.logic.map.services.MapLoader;
 import game.logic.services.interfaces.*;
 import game.logic.skilltree.SkillTree;
+import game.logic.weapons.StarterSword;
+import game.logic.weapons.Weapon;
 import game.logic.weapons.attacks.Attack;
 
 import game.util.*;
@@ -22,29 +25,44 @@ public class GameService implements IGameService {
 
     private final MapLoader mapLoader;
     private final MovementService movementService;
+    private final AttackService attackService;
     private final InputService inputService;
     private final CameraService cameraService;
 
     public Map map;
     public final SkillTree skillTree;
 
-    public ArrayList<Attack> attacks;
+    private HashMap<Attack, ArrayList<Entity>> hitLists;
 
     public boolean showDeathScreen;
     public boolean showSkillScreen;
 
     @Inject
-    public GameService(MapLoader mapLoader, MovementService movementService, InputService inputService, CameraService cameraService) {
+    public GameService(MapLoader mapLoader, MovementService movementService, AttackService attackService, InputService inputService, CameraService cameraService) {
         this.mapLoader = mapLoader;
         this.movementService = movementService;
+        this.attackService = attackService;
         this.inputService = inputService;
         this.cameraService = cameraService;
         inputService.KeyTypedCallbacks.add(this::onKeyTyped);
         skillTree = new SkillTree();
-        attacks = new ArrayList<>();
         showDeathScreen(false);
         showSkillScreen(false);
         startOver();
+    }
+
+    public ArrayList<Attack> getAttacks() {
+        return attackService.getAttacks();
+    }
+
+    private void onKeyTyped(int key) {
+        if (key == KeyEvent.VK_P) {
+            showSkillScreen = !showSkillScreen;
+        } else if (key == KeyEvent.VK_K) {
+            map.player.selectPreviousWeapon();
+        } else if (key == KeyEvent.VK_L) {
+            map.player.selectNextWeapon();
+        }
     }
 
     public void tick() {
@@ -77,15 +95,6 @@ public class GameService implements IGameService {
         movementService.moveEntity(player, moveVector, map);
     }
 
-    private void onKeyTyped(int key) {
-        if (key == KeyEvent.VK_P) {
-            showSkillScreen = !showSkillScreen;
-        }
-        if (key == KeyEvent.VK_K) {
-            showDeathScreen = !showDeathScreen;
-        }
-    }
-
     private void enemyLoop() {
         map.enemies.removeIf(e -> {
             e.update();
@@ -94,16 +103,11 @@ public class GameService implements IGameService {
     }
 
     private void attackLoop() {
-        attacks.removeIf(a -> {
-            a.update();
-            return a.isExpired();
-        });
-
         if (inputService.isKeyPressed(KeyEvent.VK_J)) {
-            if (map.player.weapon.use())
-                attacks.add(map.player.weapon.createAttack(map.player));
-
+            attackService.addAttack(map.player.useWeapon(), map.player);
         }
+        attackService.updateRunning();
+        attackService.dealDamage(map.getCombatEntities());
     }
 
     private void tileLoop() {
@@ -131,7 +135,7 @@ public class GameService implements IGameService {
     }
 
     private Player spawnPlayer() {
-        return new Player(new Vector3d(Tile.WIDTH * 2, Tile.HEIGHT * 2, 0.0));
+        return new Player(new Vector3d(Tile.WIDTH * 2, Tile.HEIGHT * 2, 0.0), new Weapon[] { new StarterSword() });
     }
 
     /**
@@ -142,6 +146,7 @@ public class GameService implements IGameService {
         // alten Spieler entfernen und neuen erstellen
 
         // Map von vorne laden
+        GlobalVariables.mapIndex = 1;
         map = mapLoader.buildMap();
         cameraService.setWorldSize((int) map.width, (int) map.height);
     }

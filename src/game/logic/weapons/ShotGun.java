@@ -5,8 +5,8 @@ import game.logic.weapons.attacks.Attack;
 
 public class ShotGun extends Weapon {
 
-    public ShotGun(double damage) {
-        super("shotgun", damage, 0, 0, 0);
+    public ShotGun() {
+        super("shotgun", 2, 0, 0, 0);
     }
 
     @Override

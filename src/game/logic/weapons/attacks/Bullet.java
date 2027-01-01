@@ -13,7 +13,7 @@ public class Bullet extends Attack {
     private final Direction direction;
 
     public Bullet(double damage, double armorPierce, long duration, Vector3d pos, double width, double height, Entity owner) {
-        super(damage, armorPierce, duration, pos, width, height);
+        super(damage, armorPierce, duration, false, pos, width, height);
         this.owner = owner;
         this.direction = owner.direction;
     }

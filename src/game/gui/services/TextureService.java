@@ -41,11 +41,15 @@ public class TextureService {
     public Map<Direction, Map<String, BufferedImage[]>> playerAttackTextures;
 
     public Map<Direction, BufferedImage[]> meeleEnemyMoveTextures;
-    public Map<Direction, BufferedImage[]> exposionEnemyMoveTextures;
+    public Map<Direction, BufferedImage[]> meeleEnemyAttackTextures;
+    public Map<Direction, BufferedImage[]> meeleEnemyIdleTextures;
+
+    public Map<Direction, BufferedImage[]> exposionEnemyAttackTextures;
+    public Map<Direction, BufferedImage[]> exposionEnemyIdleTextures;
+
     public Map<Direction, BufferedImage[]> rangedEnemyMoveTextures;
-    public BufferedImage[] meeleEnemyAttackTextures;
-    public BufferedImage[] exposionEnemyAttackTextures;
-    public BufferedImage[] rangedEnemyAttackTextures;
+    public Map<Direction, BufferedImage[]> rangedEnemyAttackTextures;
+    public Map<Direction, BufferedImage[]> rangedEnemyIdleTextures;
 
     @Inject
     public TextureService() {
@@ -107,12 +111,22 @@ public class TextureService {
     private void loadEnemyTextures() {
         meeleEnemyMoveTextures = new HashMap<>();
         loadEnemyMoveTextures("meleeenemy.png", meeleEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
-        meeleEnemyAttackTextures = new BufferedImage[1];
-        loadEnemyAttackTextures("meleeenemy.png", meeleEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
+        meeleEnemyAttackTextures = new HashMap<>();
+        loadEnemyAttackTextures("meleeenemy.png", meeleEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+        meeleEnemyIdleTextures = new HashMap<>();
+        loadEnemyIdleTextures("meleeenemy.png", meeleEnemyIdleTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+
         rangedEnemyMoveTextures = new HashMap<>();
         loadEnemyMoveTextures("gegnerranged.png", rangedEnemyMoveTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
-        rangedEnemyAttackTextures = new BufferedImage[1];
-        loadEnemyAttackTextures("gegnerranged.png", rangedEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT, 1);
+        rangedEnemyAttackTextures = new HashMap<>();
+        loadEnemyAttackTextures("gegnerranged.png", rangedEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+        rangedEnemyIdleTextures = new HashMap<>();
+        loadEnemyIdleTextures("gegnerranged.png", rangedEnemyIdleTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+
+        exposionEnemyAttackTextures = new HashMap<>();
+        loadEnemyAttackTextures("gegnerexplosive2.png", exposionEnemyAttackTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
+        exposionEnemyIdleTextures = new HashMap<>();
+        loadEnemyIdleTextures("gegnerexplosive2.png", exposionEnemyIdleTextures, ENEMY_TEXTURE_WIDTH, ENEMY_TEXTURE_HEIGHT);
     }
 
     private void loadEnemyMoveTextures(String path, Map<Direction, BufferedImage[]> textures, int textureWidth, int textureHeight) {
@@ -124,8 +138,21 @@ public class TextureService {
         textures.put(Direction.Down, new BufferedImage[] { ss.getFrame(0, 0) });
     }
 
-    private void loadEnemyAttackTextures(String path, BufferedImage[] textures, int textureWidth, int textureHeight, int count) {
+    private void loadEnemyAttackTextures(String path, Map<Direction, BufferedImage[]> textures, int textureWidth, int textureHeight) {
+        final int framesPerAnimation = 4;
         SpriteSheet ss = new SpriteSheet(path, textureWidth, textureHeight);
-        textures[0] = ss.getFrame(3, 0);
+        textures.put(Direction.Right, new BufferedImage[] { ss.getFrame(0, 0), ss.getFrame(0, 1), ss.getFrame(0, 2), ss.getFrame(0, 3) });
+        textures.put(Direction.Left, new BufferedImage[] { ss.getFrameMirrored(0, 0), ss.getFrameMirrored(0, 1), ss.getFrameMirrored(0, 2), ss.getFrameMirrored(0, 3) });
+        textures.put(Direction.Up, new BufferedImage[] { ss.getFrame(0, 0) });
+        textures.put(Direction.Down, new BufferedImage[] { ss.getFrame(0, 0) });
+    }
+
+    private void loadEnemyIdleTextures(String path, Map<Direction, BufferedImage[]> textures, int textureWidth, int textureHeight) {
+        final int framesPerAnimation = 4;
+        SpriteSheet ss = new SpriteSheet(path, textureWidth, textureHeight);
+        textures.put(Direction.Right, new BufferedImage[] { ss.getFrame(0, 0), ss.getFrame(0, 1), ss.getFrame(0, 2), ss.getFrame(0, 3) });
+        textures.put(Direction.Left, new BufferedImage[] { ss.getFrameMirrored(0, 0), ss.getFrameMirrored(0, 1), ss.getFrameMirrored(0, 2), ss.getFrameMirrored(0, 3) });
+        textures.put(Direction.Up, new BufferedImage[] { ss.getFrame(0, 0) });
+        textures.put(Direction.Down, new BufferedImage[] { ss.getFrame(0, 0) });
     }
 }

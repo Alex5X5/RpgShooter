@@ -31,4 +31,11 @@ public class Map {
         width = Tile.WIDTH * cols;
         height = Tile.HEIGHT * rows;
     }
+
+    public ArrayList<CombatEntity> getCombatEntities() {
+        ArrayList<CombatEntity> combatEntities = new ArrayList<>();
+        enemies.forEach(e -> combatEntities.add(e));
+        combatEntities.add(player);
+        return combatEntities;
+    }
 }

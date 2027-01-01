@@ -8,6 +8,7 @@ import game.logic.entities.Waypoint;
 import game.logic.entities.enemies.Boss;
 import game.logic.entities.enemies.Enemy;
 import game.logic.entities.enemies.ExplodeEnemy;
+import game.logic.entities.enemies.MeleeEnemy;
 import game.logic.map.Map;
 import game.logic.map.Tile;
 import game.util.Vector3d;
@@ -97,6 +98,11 @@ public class EntityRenderService {
             } else {
                 // Fallback: blaues Rechteck wenn kein Sprite vorhanden
                 g2d.setColor(Color.BLUE);
+                Vector3d drawPos = enemy
+                        .getCenter()
+                        .cpy()
+                        .add(TextureService.ENEMY_IMAGE_WIDTH / 2.0, TextureService.ENEMY_IMAGE_HEIGHT / 2.0, 0.0);
+                g2d.fillRect((int)drawPos.x, (int)drawPos.y , TextureService.ENEMY_IMAGE_WIDTH, TextureService.ENEMY_IMAGE_HEIGHT);
             }
         }
     }
@@ -105,10 +111,27 @@ public class EntityRenderService {
         if (enemy instanceof ExplodeEnemy) {
             if (enemy.isAttacking()) {
                 return textureService
-                        .exposionEnemyAttackTextures[0];
+                        .exposionEnemyAttackTextures
+                        .get(enemy.direction)[enemy.attackAnimation.getCurrentFrame()];
             } else {
                 return textureService
-                        .rangedEnemyAttackTextures[0];
+                        .exposionEnemyIdleTextures
+                        .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
+            }
+        }
+        if (enemy instanceof MeleeEnemy) {
+            if (enemy.isAttacking()) {
+                return textureService
+                        .meeleEnemyAttackTextures
+                        .get(enemy.direction)[enemy.attackAnimation.getCurrentFrame()];
+            } else if (enemy.isMoving()) {
+                return textureService
+                        .meeleEnemyMoveTextures
+                        .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
+            } else {
+                return textureService
+                        .meeleEnemyIdleTextures
+                        .get(enemy.direction)[enemy.walkAnimation.getCurrentFrame()];
             }
         }
         return null;

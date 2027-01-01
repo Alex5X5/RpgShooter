@@ -73,6 +73,8 @@ public class Enemy extends CombatEntity {
      */
     public Enemy(Vector3d pos, int width, int height, int health, int defense, int verticalRange, int horizontalRange, Weapon weapon) {
         super(pos, width, height, health, weapon);
+        walkAnimation = new Animation(1000, 1, true);
+        attackAnimation = new Animation(1000, 1, true);
         this.defense = defense;
         this.viewField = new ViewField(getCenter(), verticalRange, horizontalRange);
         this.verticalRange = verticalRange;

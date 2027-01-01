@@ -1,6 +1,7 @@
 package game.logic.entities;
 
 import game.logic.weapons.Weapon;
+import game.logic.weapons.attacks.Attack;
 import game.util.Direction;
 import game.util.Vector3d;
 
@@ -34,6 +35,7 @@ public class CombatEntity extends Entity {
         } else {
             this.health = health;
         }
+        dead = health <= 0;
     }
 
     public double getHealth() {
@@ -48,14 +50,20 @@ public class CombatEntity extends Entity {
         return health / maxHealth;
     }
 
-    public boolean isAlive() {
-        return health > 0;
-    }
-
-    public void useWeapon() {
+    public Attack useWeapon() {
         if (weapon.use()) {
             applyKnockback(weapon.getKnockback());
+            return weapon.createAttack(this);
         }
+        return null;
+    }
+
+    public void damage(Attack attack) {
+        double damage = attack.getDamage();
+        damage = damage - damage * (defense / 100.0);
+        System.out.println("damaging " + this + " for " + damage + " damage" );
+        if (damage > 0)
+            setHealth(health - damage);
     }
 
     protected void applyKnockback(double kb){

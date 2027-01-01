@@ -2,6 +2,7 @@ package game.logic.map.services;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import com.google.gson.Gson;
@@ -12,6 +13,7 @@ import game.logic.entities.enemies.ExplodeEnemy;
 import game.logic.entities.enemies.MeleeEnemy;
 import game.logic.map.*;
 import game.logic.map.data.MapData;
+import game.logic.weapons.*;
 import game.util.Vector3d;
 import game.global.GlobalVariables;
 
@@ -28,6 +30,40 @@ public class MapLoader {
      */
     public MapLoader() {
         gson = new Gson();
+    }
+
+    /**
+     * Baut die aktuelle Map anhand der geladenen Mapdaten auf.
+     * Entfernt alte Entities, behält den Player bei, entfernt Angriffe,
+     * spawnt neue Entities und übergibt die TileMap an den TileManager.
+     */
+    public Map buildMap() {
+        //Mapdaten werden eingeholt
+        MapData data = fetchMapData();
+
+        int rows = data.getRows();
+        int cols = data.getCols();
+
+        Map map = new Map(rows, cols);
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if(data.entityMap[row][col] == 1) {
+                    map.player = new Player(new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0), getAvailableWeapons());
+                } else {
+                    spawnEntity(map, data.entityMap[row][col], new Vector3d(col*Tile.WIDTH, row*Tile.HEIGHT, 0.0));
+                }
+            }
+        }
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                Vector3d pos = new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0);
+                map.tiles[row][col] = new Tile(pos, data.tileMap[row][col]);
+            }
+        }
+
+        return map;
     }
 
     /**
@@ -51,38 +87,26 @@ public class MapLoader {
         }
     }
 
-    /**
-     * Baut die aktuelle Map anhand der geladenen Mapdaten auf.
-     * Entfernt alte Entities, behält den Player bei, entfernt Angriffe,
-     * spawnt neue Entities und übergibt die TileMap an den TileManager.
-     */
-    public Map buildMap() {
-        //Mapdaten werden eingeholt
-        MapData data = fetchMapData();
-
-        int rows = data.getRows();
-        int cols = data.getCols();
-
-        Map map = new Map(rows, cols);
-
-        for (int row = 0; row < rows; row++) {
-            for (int col = 0; col < cols; col++) {
-                if(data.entityMap[row][col] == 1) {
-                    map.player = new Player(new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0));
-                } else {
-                    spawnEntity(map, data.entityMap[row][col], new Vector3d(col*Tile.WIDTH, row*Tile.HEIGHT, 0.0));
-                }
-            }
+    private Weapon[] getAvailableWeapons() {
+        int mapIndex = GlobalVariables.mapIndex;
+        ArrayList<Weapon> weapons = new ArrayList<>();
+        weapons.add(new StarterSword());
+        if(mapIndex >= 2) {
+            weapons.add(new Gun());
         }
-
-        for (int row = 0; row < rows; row++) {
-            for (int col = 0; col < cols; col++) {
-                Vector3d pos = new Vector3d(col * Tile.WIDTH, row * Tile.HEIGHT, 0.0);
-                map.tiles[row][col] = new Tile(pos, data.tileMap[row][col]);
-            }
+        if(mapIndex >= 3) {
+            weapons.add(new IronSword());
         }
-
-        return map;
+        if(mapIndex >= 4) {
+            weapons.add(new Rifle());
+        }
+        if(mapIndex >= 5) {
+            weapons.add(new MiniGun());
+        }
+        if(mapIndex >= 6) {
+            weapons.add(new ShotGun());
+        }
+        return weapons.toArray(Weapon[]::new);
     }
 
 
@@ -96,8 +120,7 @@ public class MapLoader {
     public void spawnEntity(Map map, int entityId, Vector3d pos) {
         switch(entityId) {
             case 1:
-                new Player(pos);
-                break;
+                throw new RuntimeException("can not spawn player");
             case 2:
                 map.doors.add(new Door(pos));
                 break;

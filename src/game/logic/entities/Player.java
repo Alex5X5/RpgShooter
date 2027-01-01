@@ -29,17 +29,35 @@ public class Player extends CombatEntity {
     private boolean moving = false;
     private boolean press = false;
 
-    private ArrayList <Weapon> weapons = new ArrayList<>();
-    private int currentEquipCooldown = 0;
-    private int equipCooldown = 30;
+    private final Weapon[] avaliableWeapons;
+    private int currentWeaponIndex = 0;
 
     /**
      * Erstellt einen neuen Spieler und initialisiert alle Komponenten.
      */
-    public Player(Vector3d pos) {
-        super(pos, 40, 80, 100.0, new IronSword());
+    public Player(Vector3d pos, Weapon[] avaliableWeapons) {
+        super(pos, 40, 80, 100.0, avaliableWeapons[0]);
+        this.avaliableWeapons = avaliableWeapons;
         attackAnimation = new Animation(8, 3, false);
         walkAnimation = new Animation(15, 3, true);
+    }
+
+    public void selectNextWeapon() {
+        currentWeaponIndex ++;
+        if(currentWeaponIndex >= avaliableWeapons.length)
+            currentWeaponIndex = 0;
+        equipWeapon();
+    }
+
+    public void selectPreviousWeapon() {
+        currentWeaponIndex ++;
+        if(currentWeaponIndex >= avaliableWeapons.length)
+            currentWeaponIndex = 0;
+        equipWeapon();
+    }
+
+    private void equipWeapon() {
+        this.weapon = avaliableWeapons[currentWeaponIndex];
     }
 
     /**

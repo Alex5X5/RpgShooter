@@ -39,7 +39,7 @@ public class RenderService {
         g2d.translate(-cameraPos.x, -cameraPos.y);
         mapRenderService.renderMap(g2d, gameService.map);
         entityRenderService.renderEntitties(g2d, gameService.map);
-        attackRenderService.renderAttacks(g2d, gameService.attacks);
+        attackRenderService.renderAttacks(g2d, gameService.getAttacks());
         g2d.translate(cameraPos.x, cameraPos.y);
         if (gameService.showDeathScreen) {
             renderDeathScreen(g);
